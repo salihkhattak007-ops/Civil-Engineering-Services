@@ -749,6 +749,98 @@
       </div>
     </section>
 
+    <!-- Client Feedback Carousel Section (Nationwide Project-Specific Testimonials) -->
+    <section
+      id="client-feedback"
+      aria-labelledby="clientFeedbackHeading"
+      class="scroll-mt-20 py-16 sm:py-20 bg-white border-b border-slate-200"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <div class="text-sm font-semibold text-amber-800">Client Feedback</div>
+            <h2
+              id="clientFeedbackHeading"
+              class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight mt-1.5 text-balance"
+            >
+              Trusted Engineering Delivery Across Pakistan
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+              Project-specific feedback from homeowners, commercial developers, and civil contractors served across Islamabad, KPK, Punjab, and Sindh.
+            </p>
+          </div>
+
+          <!-- Carousel Controls -->
+          <div class="flex items-center gap-2.5 self-start lg:self-end shrink-0">
+            <span
+              id="feedbackCounter"
+              class="font-mono text-xs font-semibold text-slate-600 tabular-nums mr-1 whitespace-nowrap"
+              aria-live="polite"
+            >
+              01–02 / 06
+            </span>
+            <button
+              id="feedbackAutoplayBtn"
+              type="button"
+              aria-pressed="false"
+              aria-label="Pause automatic feedback rotation"
+              class="inline-flex items-center justify-center h-10 px-3 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+            >
+              Pause
+            </button>
+            <button
+              id="feedbackPrevBtn"
+              type="button"
+              aria-label="Previous client feedback"
+              class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-300 bg-white hover:bg-slate-900 hover:border-slate-900 hover:text-white text-slate-800 transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              id="feedbackNextBtn"
+              type="button"
+              aria-label="Next client feedback"
+              class="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-300 bg-white hover:bg-slate-900 hover:border-slate-900 hover:text-white text-slate-800 transition-colors shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Carousel Stage -->
+        <div
+          id="feedbackCarouselViewport"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Client feedback quotes across Pakistan"
+          tabindex="0"
+          class="focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-700 rounded-xl"
+        >
+          <div
+            id="feedbackCarouselTrack"
+            class="grid grid-cols-1 lg:grid-cols-2 gap-6 transition-opacity duration-200 ease-out"
+          ></div>
+        </div>
+
+        <!-- City Index Navigation Bar -->
+        <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="text-xs font-medium text-slate-500 whitespace-nowrap">
+            Select project city
+          </div>
+          <div
+            id="feedbackCityNav"
+            role="tablist"
+            aria-label="Jump to client feedback by city"
+            class="flex flex-wrap items-center gap-1.5"
+          ></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Interactive Quick BOQ & Project Scope Estimator -->
     <section id="estimator" class="py-16 sm:py-20 bg-paper border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2215,7 +2307,7 @@
             src=""
             alt=""
             referrerPolicy="no-referrer"
-            class="max-w-full max-h-[36vh] sm:max-h-[52vh] lg:max-h-[76vh] w-auto h-auto object-contain transition-transform duration-200 ease-out cursor-zoom-in"
+            class="max-w-full max-h-[32vh] sm:max-h-[52vh] lg:max-h-[76vh] w-auto h-auto object-contain transition-transform duration-200 ease-out cursor-zoom-in"
           />
           <div id="lightboxImgFallback" class="hidden absolute inset-0 bg-slate-900 blueprint-subtle flex-col items-center justify-center p-8 text-center text-slate-200">
             <div id="lightboxFallbackTitle" class="font-display text-lg font-bold text-white">Completed Civil Engineering Project</div>
@@ -2236,8 +2328,8 @@
       </div>
 
       <!-- Technical Dossier Panel -->
-      <aside class="w-full lg:w-[370px] xl:w-[400px] shrink-0 bg-ink border-t lg:border-t-0 lg:border-l border-slate-800 p-4 sm:p-6 flex flex-col justify-between gap-4 lg:gap-5 lg:overflow-y-auto">
-        <div class="space-y-3 sm:space-y-4">
+      <aside class="w-full lg:w-[370px] xl:w-[400px] shrink-0 bg-ink border-t lg:border-t-0 lg:border-l border-slate-800 p-4 sm:p-6 flex flex-col justify-between gap-3.5 sm:gap-4 lg:gap-5 lg:overflow-y-auto">
+        <div class="space-y-2.5 sm:space-y-4">
           <div>
             <div id="lightboxMetaLine" class="text-xs font-mono text-amber-400 tabular-nums">
               Residential · 2025 · 4,500 sq.ft.
@@ -2254,7 +2346,14 @@
             Full architectural floor plans, seismic-compliant RCC structural framing, and complete BOQ &amp; BBS.
           </p>
 
-          <div class="pt-3 border-t border-slate-800">
+          <div class="pt-2.5 sm:pt-3 border-t border-slate-800 flex items-baseline justify-between gap-3">
+            <span class="text-xs font-semibold text-slate-400">Estimated Completion Time</span>
+            <span id="lightboxCompletionTime" class="font-mono text-xs sm:text-sm font-semibold text-amber-400 tabular-nums whitespace-nowrap">
+              14 Months
+            </span>
+          </div>
+
+          <div class="pt-2.5 sm:pt-3 border-t border-slate-800">
             <div class="text-xs font-semibold text-slate-400 mb-2">Delivered Engineering Scope</div>
             <ul id="lightboxDeliverables" class="space-y-1.5 text-xs sm:text-sm text-slate-200"></ul>
           </div>
@@ -2267,21 +2366,35 @@
             <div id="lightboxThumbnails" class="grid grid-cols-6 lg:grid-cols-3 gap-2"></div>
           </div>
 
-          <button
-            id="lightboxInquireBtn"
-            type="button"
-            class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
-          >
-            <span>Request Similar Project Quote</span>
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-            </svg>
-          </button>
+          <div class="space-y-2">
+            <button
+              id="lightboxDownloadPdfBtn"
+              type="button"
+              aria-label="Download PDF project summary"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-slate-500 text-slate-100 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+            >
+              <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" />
+              </svg>
+              <span id="lightboxDownloadPdfLabel">Download Project Summary</span>
+            </button>
+
+            <button
+              id="lightboxInquireBtn"
+              type="button"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 sm:py-3 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+            >
+              <span>Request Similar Project Quote</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
         </div>
       </aside>
     </div>
   </div>
 
-  <script type="module" src="./js/app.js?v=20261203"></script>
+  <script type="module" src="./js/app.js?v=20261208"></script>
 </body>
 </html>

@@ -909,7 +909,9 @@ export const COMPLETED_PROJECTS_GALLERY = [
     category: 'residential',
     categoryLabel: 'Residential',
     location: 'Sector F-11, Islamabad',
+    mapHubId: 'islamabad',
     year: '2025',
+    estimatedCompletionTime: '14 Months',
     metric: '4,500 sq.ft. · 20 Marla',
     quoteCategory: 'Residential House',
     quoteService: 'Complete Package (Drawings + BOQ/BBS + Supervision)',
@@ -922,6 +924,12 @@ export const COMPLETED_PROJECTS_GALLERY = [
       'BCP-2021 RCC Framing & Cantilever Slabs',
       'Grey & Finishing BOQ + Steel BBS',
     ],
+    technicalSpecs: {
+      structuralSystem: 'Seismic RCC Moment Frame w/ Cantilever Roof Slabs',
+      designStandards: 'BCP-2021 Seismic Zone 2B | ACI 318',
+      materialSpec: '3,000-4,000 PSI Concrete | Grade 60 Deformed Rebar',
+      engineeringHighlight: 'Optimized bar bending schedule minimized cantilever steel wastage and aligned all MEP sleeves prior to pour.',
+    },
   },
   {
     id: 'karak-family-villa',
@@ -929,7 +937,9 @@ export const COMPLETED_PROJECTS_GALLERY = [
     category: 'residential',
     categoryLabel: 'Residential',
     location: 'Karak, Khyber Pakhtunkhwa',
+    mapHubId: 'karak',
     year: '2025',
+    estimatedCompletionTime: '11 Months',
     metric: '2,723 sq.ft. · Revenue Marla',
     quoteCategory: 'Residential House',
     quoteService: 'Site Inspection & Construction Supervision',
@@ -942,6 +952,12 @@ export const COMPLETED_PROJECTS_GALLERY = [
       'Architectural & Structural Drawing Set',
       'Pre-Pour Rebar & Concrete Supervision',
     ],
+    technicalSpecs: {
+      structuralSystem: 'Confined Masonry & RCC Beam-Column Frame',
+      designStandards: 'BCP-2021 Seismic | Revenue 272.25 sq.ft. Marla',
+      materialSpec: '1:2:4 RCC Structural Mix | Grade 60 Rebar',
+      engineeringHighlight: 'Direct onsite pre-pour checks on footings, plinth beams, and roof slab shuttering ensured plumb alignment and zero honeycombing.',
+    },
   },
   {
     id: 'peshawar-commercial-plaza',
@@ -949,7 +965,9 @@ export const COMPLETED_PROJECTS_GALLERY = [
     category: 'commercial',
     categoryLabel: 'Commercial',
     location: 'University Road, Peshawar',
+    mapHubId: 'peshawar',
     year: '2025',
+    estimatedCompletionTime: '18 Months',
     metric: '14,200 sq.ft. · G+4 Levels',
     quoteCategory: 'Commercial / Office',
     quoteService: 'Bar Bending Schedules (BBS)',
@@ -962,6 +980,12 @@ export const COMPLETED_PROJECTS_GALLERY = [
       'Member-Wise Bar Bending Schedules (BBS)',
       'Rate Analysis & Running IPC Billing',
     ],
+    technicalSpecs: {
+      structuralSystem: '5-Story Ductile RCC Frame w/ Basement Retaining Wall',
+      designStandards: 'BCP-2021 Seismic | ACI 318 | CSR Rate Buildup',
+      materialSpec: '4,000 PSI Column Concrete | Grade 60 Rebar',
+      engineeringHighlight: 'Member-wise steel cutting schedules and running monthly IPC measurement sheets kept multi-floor billing transparent and dispute-free.',
+    },
   },
   {
     id: 'lahore-corporate-showroom',
@@ -969,7 +993,9 @@ export const COMPLETED_PROJECTS_GALLERY = [
     category: 'commercial',
     categoryLabel: 'Commercial',
     location: 'Gulberg, Lahore',
+    mapHubId: 'lahore',
     year: '2024',
+    estimatedCompletionTime: '12 Months',
     metric: '9,800 sq.ft. · Triple-Height Bay',
     quoteCategory: 'Commercial / Office',
     quoteService: '3D Visualization & 3D Drawings',
@@ -982,6 +1008,12 @@ export const COMPLETED_PROJECTS_GALLERY = [
       'Long-Span RCC Transfer Beam Details',
       'Itemized BOQ & Pre-Pour Steel QA',
     ],
+    technicalSpecs: {
+      structuralSystem: 'Long-Span RCC Transfer Beams & Double-Height Bay',
+      designStandards: 'BCP-2021 | ACI 318 Deflection Control',
+      materialSpec: '4,000 PSI Ready-Mix | Architectural Exposed Concrete',
+      engineeringHighlight: 'Coordinated 3D facade geometry with deep transfer-beam reinforcement so curtain-wall glazing installed cleanly without field rework.',
+    },
   },
   {
     id: 'karak-kohat-link-road',
@@ -989,7 +1021,9 @@ export const COMPLETED_PROJECTS_GALLERY = [
     category: 'infrastructure',
     categoryLabel: 'Roads & Infrastructure',
     location: 'Karak–Kohat Corridor, KPK',
+    mapHubId: 'karak',
     year: '2025',
+    estimatedCompletionTime: '9 Months',
     metric: '4.2 km Asphalt · 3 RCC Culverts',
     quoteCategory: 'Road / Infrastructure',
     quoteService: 'Topographic Surveying',
@@ -1002,6 +1036,12 @@ export const COMPLETED_PROJECTS_GALLERY = [
       'L-Section Profiles & Cut-Fill Earthwork BOQ',
       'Retaining Wall & Box Culvert BBS + IPC',
     ],
+    technicalSpecs: {
+      structuralSystem: 'Flexible Asphalt Carriageway, RCC Box Culverts & Breast Walls',
+      designStandards: 'NHA General Specifications | AASHTO Road Geometry',
+      materialSpec: 'Sub-base/WBM Layers | Asphaltic Wearing Course | RCC Culverts',
+      engineeringHighlight: 'Reduced-level cross-sections at 25m intervals produced verified cut-and-fill earthwork volumes accepted cleanly for contractor IPC certification.',
+    },
   },
   {
     id: 'hattar-industrial-warehouse',
@@ -1009,7 +1049,9 @@ export const COMPLETED_PROJECTS_GALLERY = [
     category: 'structural',
     categoryLabel: 'Structural & Industrial',
     location: 'Hattar Industrial Estate, KPK',
+    mapHubId: 'peshawar',
     year: '2024',
+    estimatedCompletionTime: '10 Months',
     metric: '18,500 sq.ft. · Heavy Apron',
     quoteCategory: 'Commercial / Office',
     quoteService: 'Structural Drawings',
@@ -1022,6 +1064,12 @@ export const COMPLETED_PROJECTS_GALLERY = [
       'Industrial Slab-on-Grade & Rebar BBS',
       'BOQ Estimation & Construction Supervision',
     ],
+    technicalSpecs: {
+      structuralSystem: 'Heavy Isolated Footings, RCC Pedestals & Steel Portal Roof',
+      designStandards: 'BCP-2021 | ACI 318 | Industrial Floor Joint Detailing',
+      materialSpec: '4,000 PSI Fiber/Mesh Slab-on-Grade | Anchor Bolt Embeds',
+      engineeringHighlight: 'Precision pedestal anchor-bolt layout and control-jointed heavy truck apron slabs prevented differential settlement under logistics loads.',
+    },
   },
 ];
 
@@ -1072,4 +1120,472 @@ export function getLightboxNavigationState({ projects, currentId, direction = 'c
     counterLabel: `${idx + 1} / ${list.length}`,
   };
 }
+
+export function getProjectMapHighlightState(
+  projectOrId,
+  { projects = COMPLETED_PROJECTS_GALLERY, mode = 'region', zoomLevel } = {}
+) {
+  const project =
+    typeof projectOrId === 'string'
+      ? (Array.isArray(projects) ? projects.find((item) => item.id === projectOrId) : null)
+      : projectOrId && typeof projectOrId === 'object'
+        ? projectOrId
+        : null;
+
+  if (!project || !project.mapHubId) {
+    return null;
+  }
+
+  const resolvedMode = mode === 'overview' ? 'overview' : 'region';
+  const resolvedZoom =
+    typeof zoomLevel === 'number' && Number.isFinite(zoomLevel)
+      ? zoomLevel
+      : resolvedMode === 'overview'
+        ? 1
+        : 2.0;
+
+  const selection = getCoverageSelection({ hubId: project.mapHubId });
+  const hub = selection.selectedHub;
+  const viewBox = computeMapZoomViewBox({
+    currentViewBox: { ...MAP_BASE_VIEWBOX, zoom: 1 },
+    nextZoom: resolvedZoom,
+    focusPoint: hub ? { x: hub.x, y: hub.y } : undefined,
+  });
+
+  return {
+    project,
+    hubId: hub.id,
+    mode: resolvedMode,
+    selection,
+    viewBox,
+  };
+}
+
+function sanitizePdfText(value) {
+  return String(value ?? '')
+    .replace(/[\u2013\u2014]/g, '-')
+    .replace(/\u00b7/g, '|')
+    .replace(/\u00b0/g, ' deg')
+    .replace(/[\u2018\u2019]/g, "'")
+    .replace(/[\u201c\u201d]/g, '"')
+    .replace(/[^\x20-\x7e]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function escapePdfLiteral(value) {
+  return sanitizePdfText(value)
+    .replace(/\\/g, '\\\\')
+    .replace(/\(/g, '\\(')
+    .replace(/\)/g, '\\)');
+}
+
+function wrapPdfLines(text, maxChars = 84) {
+  const clean = sanitizePdfText(text);
+  if (!clean) return [];
+  const words = clean.split(' ');
+  const lines = [];
+  let current = '';
+
+  for (const word of words) {
+    if (!current) {
+      current = word;
+    } else if (current.length + 1 + word.length <= maxChars) {
+      current = `${current} ${word}`;
+    } else {
+      lines.push(current);
+      current = word;
+    }
+  }
+  if (current) lines.push(current);
+  return lines;
+}
+
+export function getProjectSummaryFilename(projectOrId, projects = COMPLETED_PROJECTS_GALLERY) {
+  const project =
+    typeof projectOrId === 'string'
+      ? (Array.isArray(projects) ? projects.find((item) => item.id === projectOrId) : null)
+      : projectOrId && typeof projectOrId === 'object'
+        ? projectOrId
+        : null;
+
+  const base = (project?.id || project?.title || 'civil-engineering-project')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return `${base || 'project'}-project-summary.pdf`;
+}
+
+export function buildProjectSummaryPdfBytes(projectOrId, projects = COMPLETED_PROJECTS_GALLERY) {
+  const project =
+    typeof projectOrId === 'string'
+      ? (Array.isArray(projects) ? projects.find((item) => item.id === projectOrId) : null)
+      : projectOrId && typeof projectOrId === 'object'
+        ? projectOrId
+        : null;
+
+  if (!project) {
+    return null;
+  }
+
+  const hub = PAKISTAN_HUBS.find((h) => h.id === project.mapHubId) || PAKISTAN_HUBS[0];
+  const specs = project.technicalSpecs || {
+    structuralSystem: 'Reinforced Concrete & Civil Structural Package',
+    designStandards: 'BCP-2021 Seismic | ACI 318 | CSR/NHA',
+    materialSpec: 'Grade 60 Deformed Steel | Engineered Concrete Mix',
+    engineeringHighlight: 'Coordinated drawings, quantity takeoffs, and field quality oversight from layout to handover.',
+  };
+
+  const cmds = [];
+  const pushText = (x, y, text, { font = 'F1', size = 10, color = '0.08 0.11 0.18' } = {}) => {
+    cmds.push(`BT ${color} rg /${font} ${size} Tf 1 0 0 1 ${x} ${y} Tm (${escapePdfLiteral(text)}) Tj ET`);
+  };
+
+  // 1. Executive Header Banner (A4: 595 x 842)
+  cmds.push('0.043 0.071 0.125 rg 0 742 595 100 re f');
+  cmds.push('0.851 0.467 0.024 rg 0 738 595 4 re f');
+  pushText(44, 804, 'CIVIL ENGINEERING SERVICES', { font: 'F2', size: 15, color: '1 1 1' });
+  pushText(44, 785, 'Principal Civil Engineer: Muhammad Salih Khattak | All Over Pakistan', {
+    font: 'F1',
+    size: 9.5,
+    color: '0.95 0.78 0.42',
+  });
+  pushText(44, 764, 'Completed Project Technical Summary & Engineering Highlights', {
+    font: 'F1',
+    size: 9,
+    color: '0.78 0.83 0.90',
+  });
+  pushText(425, 804, `DOC REF: ${(project.id || 'PROJECT').slice(0, 14).toUpperCase()}`, {
+    font: 'F3',
+    size: 8.5,
+    color: '0.78 0.83 0.90',
+  });
+  pushText(425, 788, `COMPLETED: ${project.year || '2025'}`, {
+    font: 'F3',
+    size: 8.5,
+    color: '0.95 0.78 0.42',
+  });
+
+  // 2. Project Title & Metadata Block
+  let y = 706;
+  pushText(44, y, `${project.categoryLabel || 'Civil Engineering'}  |  ${project.location || 'Pakistan'}  |  ${project.metric || ''}`, {
+    font: 'F2',
+    size: 9.5,
+    color: '0.71 0.33 0.04',
+  });
+  y -= 24;
+  const titleLines = wrapPdfLines(project.title || 'Completed Civil Engineering Project', 48);
+  for (const line of titleLines) {
+    pushText(44, y, line, { font: 'F2', size: 18, color: '0.043 0.071 0.125' });
+    y -= 22;
+  }
+  y -= 4;
+  cmds.push(`0.84 0.87 0.91 RG 0.75 w 44 ${y} m 551 ${y} l S`);
+  y -= 22;
+
+  // 3. Technical Specifications Grid Panel
+  pushText(44, y, 'TECHNICAL SPECIFICATIONS', { font: 'F2', size: 9.5, color: '0.28 0.34 0.43' });
+  y -= 10;
+
+  const specRows = [
+    ['Project Category', project.categoryLabel || 'Civil Engineering', 'Site Location', project.location || 'Pakistan'],
+    ['Scale & Footprint', project.metric || 'Custom Scope', 'Estimated Completion Time', project.estimatedCompletionTime || 'On Request'],
+    ['Regional Hub', `${hub.label} (${hub.coords})`, 'Primary Package', project.quoteService || 'Full Engineering Package'],
+    ['Structural System', specs.structuralSystem, 'Design Standards', specs.designStandards],
+    ['Material Spec', specs.materialSpec, 'Completion Year', project.year || '2025'],
+  ];
+
+  const rowHeight = 32;
+  const panelHeight = specRows.length * rowHeight + 12;
+  const panelBottom = y - panelHeight;
+  cmds.push(`0.973 0.980 0.988 rg 44 ${panelBottom} 507 ${panelHeight} re f`);
+  cmds.push(`0.82 0.86 0.90 RG 0.75 w 44 ${panelBottom} 507 ${panelHeight} re S`);
+
+  let rowY = y - 16;
+  specRows.forEach(([labelL, valL, labelR, valR], rowIdx) => {
+    pushText(56, rowY, labelL.toUpperCase(), { font: 'F2', size: 7.5, color: '0.45 0.51 0.60' });
+    pushText(312, rowY, labelR.toUpperCase(), { font: 'F2', size: 7.5, color: '0.45 0.51 0.60' });
+
+    const leftLine = wrapPdfLines(valL, 38)[0] || '';
+    const rightLine = wrapPdfLines(valR, 36)[0] || '';
+    pushText(56, rowY - 12, leftLine, { font: 'F1', size: 9.2, color: '0.07 0.11 0.18' });
+    pushText(312, rowY - 12, rightLine, { font: 'F1', size: 9.2, color: '0.07 0.11 0.18' });
+
+    if (rowIdx < specRows.length - 1) {
+      const dividerY = rowY - 20;
+      cmds.push(`0.89 0.91 0.94 RG 0.5 w 56 ${dividerY} m 539 ${dividerY} l S`);
+    }
+    rowY -= rowHeight;
+  });
+
+  y = panelBottom - 26;
+
+  // 4. Project Overview
+  pushText(44, y, 'PROJECT OVERVIEW', { font: 'F2', size: 9.5, color: '0.28 0.34 0.43' });
+  y -= 17;
+  const summaryLines = wrapPdfLines(project.summary || '', 84);
+  for (const line of summaryLines) {
+    pushText(44, y, line, { font: 'F1', size: 10.5, color: '0.15 0.21 0.30' });
+    y -= 15;
+  }
+
+  y -= 14;
+
+  // 5. Engineering Highlights & Delivered Scope
+  pushText(44, y, 'ENGINEERING HIGHLIGHTS & DELIVERED SCOPE', {
+    font: 'F2',
+    size: 9.5,
+    color: '0.28 0.34 0.43',
+  });
+  y -= 18;
+
+  const deliverables = Array.isArray(project.deliverables) ? project.deliverables : [];
+  deliverables.forEach((item, idx) => {
+    const idxLabel = `${String(idx + 1).padStart(2, '0')}.`;
+    pushText(44, y, idxLabel, { font: 'F3', size: 10, color: '0.71 0.33 0.04' });
+    const itemLines = wrapPdfLines(item, 76);
+    itemLines.forEach((line, lineIdx) => {
+      pushText(68, y - lineIdx * 14, line, { font: 'F2', size: 10, color: '0.07 0.11 0.18' });
+    });
+    y -= Math.max(1, itemLines.length) * 14 + 6;
+  });
+
+  y -= 8;
+
+  // Key Engineering Highlight Callout Box (hairline bordered, no left-bar cliché)
+  const highlightLines = wrapPdfLines(specs.engineeringHighlight, 78);
+  const hlBoxHeight = highlightLines.length * 14 + 34;
+  const hlBottom = y - hlBoxHeight;
+  cmds.push(`0.996 0.976 0.937 rg 44 ${hlBottom} 507 ${hlBoxHeight} re f`);
+  cmds.push(`0.91 0.78 0.56 RG 0.75 w 44 ${hlBottom} 507 ${hlBoxHeight} re S`);
+  pushText(56, y - 16, 'KEY ENGINEERING HIGHLIGHT', { font: 'F2', size: 8, color: '0.71 0.33 0.04' });
+  highlightLines.forEach((line, idx) => {
+    pushText(56, y - 31 - idx * 14, line, { font: 'F1', size: 9.8, color: '0.16 0.13 0.08' });
+  });
+
+  y = hlBottom - 22;
+
+  // 6. Consultancy Execution Assurance
+  if (y > 115) {
+    pushText(44, y, 'CONSULTANCY QUALITY & NATIONWIDE EXECUTION', {
+      font: 'F2',
+      size: 9,
+      color: '0.28 0.34 0.43',
+    });
+    y -= 15;
+    const assuranceLines = wrapPdfLines(
+      'All architectural drawings, RCC structural schedules, BOQs, Bar Bending Schedules (BBS), rate analysis, and IPC billing packages are coordinated under Muhammad Salih Khattak for residential, commercial, road, and industrial projects across Pakistan.',
+      88
+    );
+    for (const line of assuranceLines) {
+      pushText(44, y, line, { font: 'F1', size: 9.2, color: '0.33 0.39 0.48' });
+      y -= 13;
+    }
+  }
+
+  // 7. Footer
+  cmds.push('0.84 0.87 0.91 RG 0.75 w 44 68 m 551 68 l S');
+  pushText(44, 52, 'Civil Engineering Services | Muhammad Salih Khattak', {
+    font: 'F2',
+    size: 9,
+    color: '0.07 0.11 0.18',
+  });
+  pushText(44, 38, 'Head Office: Yaghi Musakan, Karak 27200, Khyber Pakhtunkhwa, Pakistan', {
+    font: 'F1',
+    size: 8.5,
+    color: '0.38 0.45 0.54',
+  });
+  pushText(380, 52, 'Direct Line / WhatsApp: 0340 9301260', {
+    font: 'F3',
+    size: 8.5,
+    color: '0.71 0.33 0.04',
+  });
+  pushText(380, 38, 'Hours: Sun-Sat | 09:00 AM - 05:00 PM PKT', {
+    font: 'F1',
+    size: 8.5,
+    color: '0.38 0.45 0.54',
+  });
+
+  const streamBody = `${cmds.join('\n')}\n`;
+  const encoder = new TextEncoder();
+  const streamByteLength = encoder.encode(streamBody).length;
+
+  const objects = [
+    '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
+    '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
+    '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R /F2 5 0 R /F3 6 0 R >> >> /Contents 7 0 R >>\nendobj\n',
+    '4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
+    '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>\nendobj\n',
+    '6 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>\nendobj\n',
+    `7 0 obj\n<< /Length ${streamByteLength} >>\nstream\n${streamBody}endstream\nendobj\n`,
+  ];
+
+  const chunks = [];
+  let offset = 0;
+  const appendStr = (str) => {
+    const bytes = encoder.encode(str);
+    chunks.push(bytes);
+    offset += bytes.length;
+  };
+
+  appendStr('%PDF-1.4\n%\x25\x25\x25\n');
+  const offsets = [0];
+  for (const objStr of objects) {
+    offsets.push(offset);
+    appendStr(objStr);
+  }
+
+  const xrefOffset = offset;
+  appendStr(`xref\n0 ${objects.length + 1}\n`);
+  appendStr('0000000000 65535 f \n');
+  for (let i = 1; i <= objects.length; i += 1) {
+    appendStr(`${String(offsets[i]).padStart(10, '0')} 00000 n \n`);
+  }
+
+  appendStr(
+    `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`
+  );
+
+  const totalLength = chunks.reduce((sum, part) => sum + part.length, 0);
+  const result = new Uint8Array(totalLength);
+  let cursor = 0;
+  for (const part of chunks) {
+    result.set(part, cursor);
+    cursor += part.length;
+  }
+  return result;
+}
+
+export const CLIENT_FEEDBACK_QUOTES = [
+  {
+    id: 'feedback-islamabad-residence',
+    quote:
+      'Every beam depth and cantilever reinforcement detail matched site dimensions on the first pour, and the bar bending schedule cut our steel wastage by over a ton.',
+    clientName: 'Tariq Mehmood',
+    clientRole: 'Homeowner',
+    city: 'Islamabad',
+    province: 'Federal Capital',
+    projectType: 'Residential · 1-Kanal RCC Residence',
+    projectScope: 'Architectural, Structural & BBS',
+    year: '2025',
+  },
+  {
+    id: 'feedback-karak-villa',
+    quote:
+      'Having Muhammad Salih inspect our footing steel and slab shuttering in person gave our family total peace of mind from excavation through final roof pour.',
+    clientName: 'Haji Gulzar Khan',
+    clientRole: 'Private Client',
+    city: 'Karak',
+    province: 'Khyber Pakhtunkhwa',
+    projectType: 'Residential · 10-Marla Family Villa',
+    projectScope: 'Plot Survey, Drawings & Supervision',
+    year: '2025',
+  },
+  {
+    id: 'feedback-peshawar-plaza',
+    quote:
+      'The column framing schedules and monthly IPC measurement verification kept contractor billing completely transparent and dispute-free across all five floors.',
+    clientName: 'Engr. Farhan Afridi',
+    clientRole: 'Project Director',
+    city: 'Peshawar',
+    province: 'Khyber Pakhtunkhwa',
+    projectType: 'Commercial · Five-Story Office Plaza',
+    projectScope: 'RCC Frame, BBS & IPC Billing',
+    year: '2025',
+  },
+  {
+    id: 'feedback-lahore-showroom',
+    quote:
+      'We coordinated drawings remotely before site mobilization—the 3D elevation views and transfer-beam sheets let our team start excavation two weeks ahead of schedule.',
+    clientName: 'Salman Qureshi',
+    clientRole: 'Managing Partner',
+    city: 'Lahore',
+    province: 'Punjab',
+    projectType: 'Commercial · Corporate Showroom',
+    projectScope: '3D Visualization, Structural & BOQ',
+    year: '2024',
+  },
+  {
+    id: 'feedback-kohat-road',
+    quote:
+      'Accurate total station cross-sections and cut-and-fill earthwork BOQs eliminated quantity disputes with the supervising department from kilometer zero to handover.',
+    clientName: 'Nadeem Shah',
+    clientRole: 'Civil Contractor',
+    city: 'Kohat',
+    province: 'Khyber Pakhtunkhwa',
+    projectType: 'Roads & Infrastructure · 4.2 km Link Road',
+    projectScope: 'Topographic Survey, Culvert BBS & IPC',
+    year: '2025',
+  },
+  {
+    id: 'feedback-karachi-warehouse',
+    quote:
+      'Even coordinating remotely with the Karak office, our heavy footing drawings and industrial slab joint details arrived on time and cleared review without a single revision.',
+    clientName: 'Kamran Siddiqui',
+    clientRole: 'Operations Lead',
+    city: 'Karachi',
+    province: 'Sindh',
+    projectType: 'Structural & Industrial · Logistics Warehouse',
+    projectScope: 'Foundation Design, BOQ & QA',
+    year: '2024',
+  },
+];
+
+export function getFeedbackCarouselState({
+  items = CLIENT_FEEDBACK_QUOTES,
+  activeIndex = 0,
+  visibleCount = 2,
+  direction = 'current',
+  targetIndex = null,
+} = {}) {
+  const list = Array.isArray(items) ? items : [];
+  const total = list.length;
+  if (total === 0) {
+    return {
+      activeIndex: 0,
+      visibleCount: 0,
+      total: 0,
+      visibleItems: [],
+      rangeLabel: '00 / 00',
+    };
+  }
+
+  const safeVisible = Math.max(1, Math.min(total, Math.floor(Number(visibleCount) || 1)));
+  let nextIdx = ((Math.floor(Number(activeIndex) || 0) % total) + total) % total;
+
+  if (direction === 'next') {
+    nextIdx = (nextIdx + 1) % total;
+  } else if (direction === 'prev') {
+    nextIdx = (nextIdx - 1 + total) % total;
+  } else if (direction === 'goto' && typeof targetIndex === 'number' && Number.isFinite(targetIndex)) {
+    nextIdx = ((Math.floor(targetIndex) % total) + total) % total;
+  }
+
+  const visibleItems = [];
+  for (let offset = 0; offset < safeVisible; offset += 1) {
+    const itemIndex = (nextIdx + offset) % total;
+    visibleItems.push({
+      ...list[itemIndex],
+      slideIndex: itemIndex,
+      isPrimary: offset === 0,
+    });
+  }
+
+  const pad = (n) => String(n).padStart(2, '0');
+  const startNum = nextIdx + 1;
+  const endNum = ((nextIdx + safeVisible - 1) % total) + 1;
+  const rangeLabel =
+    safeVisible > 1
+      ? `${pad(startNum)}–${pad(endNum)} / ${pad(total)}`
+      : `${pad(startNum)} / ${pad(total)}`;
+
+  return {
+    activeIndex: nextIdx,
+    visibleCount: safeVisible,
+    total,
+    visibleItems,
+    rangeLabel,
+  };
+}
+
 

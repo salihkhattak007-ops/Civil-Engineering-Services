@@ -32,6 +32,11 @@ import {
   filterCompletedProjects,
   getGalleryCategoryCounts,
   getLightboxNavigationState,
+  getProjectMapHighlightState,
+  getProjectSummaryFilename,
+  buildProjectSummaryPdfBytes,
+  CLIENT_FEEDBACK_QUOTES,
+  getFeedbackCarouselState,
 } from './engineeringLogic.js';
 
 test('convertArea converts standard 225 sq.ft. Marla accurately', () => {
@@ -335,6 +340,7 @@ test('completed project gallery filters by project type and computes accurate ca
   for (const project of COMPLETED_PROJECTS_GALLERY) {
     assert.ok(project.image.startsWith('/src/assets/images/'));
     assert.ok(project.deliverables.length >= 3);
+    assert.match(project.estimatedCompletionTime, /^\d+\s+Months?$/);
   }
 
   const counts = getGalleryCategoryCounts(COMPLETED_PROJECTS_GALLERY);
@@ -389,4 +395,136 @@ test('getLightboxNavigationState wraps cleanly across next/prev and handles sing
   assert.equal(emptyState.project, null);
   assert.equal(emptyState.counterLabel, '0 / 0');
 });
+
+test('client feedback quotes cover diverse cities and project types across Pakistan', () => {
+  assert.ok(CLIENT_FEEDBACK_QUOTES.length >= 6);
+  const cities = new Set(CLIENT_FEEDBACK_QUOTES.map((q) => q.city));
+  const provinces = new Set(CLIENT_FEEDBACK_QUOTES.map((q) => q.province));
+  assert.ok(cities.size >= 5);
+  assert.ok(provinces.size >= 3);
+
+  for (const item of CLIENT_FEEDBACK_QUOTES) {
+    assert.ok(item.quote.length > 40);
+    assert.ok(item.clientName.length > 2);
+    assert.ok(item.city.length > 2);
+    assert.ok(item.projectType.length > 5);
+  }
+});
+
+test('getFeedbackCarouselState advances, wraps around, jumps by index, and adapts to viewport count', () => {
+  const initialDesktop = getFeedbackCarouselState({
+    items: CLIENT_FEEDBACK_QUOTES,
+    activeIndex: 0,
+    visibleCount: 2,
+    direction: 'current',
+  });
+  assert.equal(initialDesktop.activeIndex, 0);
+  assert.equal(initialDesktop.visibleItems.length, 2);
+  assert.equal(initialDesktop.visibleItems[0].city, 'Islamabad');
+  assert.equal(initialDesktop.visibleItems[1].city, 'Karak');
+  assert.equal(initialDesktop.rangeLabel, '01–02 / 06');
+
+  const nextDesktop = getFeedbackCarouselState({
+    items: CLIENT_FEEDBACK_QUOTES,
+    activeIndex: 5,
+    visibleCount: 2,
+    direction: 'next',
+  });
+  assert.equal(nextDesktop.activeIndex, 0);
+  assert.equal(nextDesktop.rangeLabel, '01–02 / 06');
+
+  const wrapEndDesktop = getFeedbackCarouselState({
+    items: CLIENT_FEEDBACK_QUOTES,
+    activeIndex: 0,
+    visibleCount: 2,
+    direction: 'prev',
+  });
+  assert.equal(wrapEndDesktop.activeIndex, 5);
+  assert.equal(wrapEndDesktop.visibleItems[0].city, 'Karachi');
+  assert.equal(wrapEndDesktop.visibleItems[1].city, 'Islamabad');
+  assert.equal(wrapEndDesktop.rangeLabel, '06–01 / 06');
+
+  const mobileGoto = getFeedbackCarouselState({
+    items: CLIENT_FEEDBACK_QUOTES,
+    activeIndex: 0,
+    visibleCount: 1,
+    direction: 'goto',
+    targetIndex: 3,
+  });
+  assert.equal(mobileGoto.activeIndex, 3);
+  assert.equal(mobileGoto.visibleItems.length, 1);
+  assert.equal(mobileGoto.visibleItems[0].city, 'Lahore');
+  assert.equal(mobileGoto.rangeLabel, '04 / 06');
+
+  const emptyCarousel = getFeedbackCarouselState({ items: [] });
+  assert.equal(emptyCarousel.total, 0);
+  assert.equal(emptyCarousel.visibleItems.length, 0);
+  assert.equal(emptyCarousel.rangeLabel, '00 / 00');
+});
+
+test('getProjectMapHighlightState maps every gallery project to a valid Pakistan hub with overview and regional zoom viewBox', () => {
+  const validHubIds = new Set(PAKISTAN_HUBS.map((hub) => hub.id));
+  for (const project of COMPLETED_PROJECTS_GALLERY) {
+    assert.ok(validHubIds.has(project.mapHubId), `Missing valid hub for ${project.id}`);
+    const regionHighlight = getProjectMapHighlightState(project.id, { mode: 'region' });
+    assert.ok(regionHighlight);
+    assert.equal(regionHighlight.hubId, project.mapHubId);
+    assert.equal(regionHighlight.selection.selectedHub.id, project.mapHubId);
+    assert.equal(regionHighlight.mode, 'region');
+    assert.equal(regionHighlight.viewBox.zoom, 2);
+
+    const overviewHighlight = getProjectMapHighlightState(project.id, { mode: 'overview' });
+    assert.ok(overviewHighlight);
+    assert.equal(overviewHighlight.mode, 'overview');
+    assert.equal(overviewHighlight.viewBox.zoom, 1);
+  }
+
+  const lahoreRegion = getProjectMapHighlightState('lahore-corporate-showroom', { mode: 'region' });
+  assert.equal(lahoreRegion?.hubId, 'lahore');
+  assert.deepEqual(lahoreRegion?.selection.activeProvinces, ['punjab']);
+  assert.equal(lahoreRegion?.viewBox.width, 240);
+  assert.equal(lahoreRegion?.viewBox.height, 220);
+
+  const islamabadRegion = getProjectMapHighlightState('islamabad-1kanal-residence', { mode: 'region' });
+  assert.equal(islamabadRegion?.hubId, 'islamabad');
+  assert.equal(islamabadRegion?.selection.selectedHub.name, 'Islamabad');
+  // Islamabad (333, 125) should be centered inside 240x220 zoomed viewBox
+  assert.equal(Math.round((islamabadRegion?.viewBox.x || 0) + (islamabadRegion?.viewBox.width || 0) / 2), 333);
+  assert.equal(Math.round((islamabadRegion?.viewBox.y || 0) + (islamabadRegion?.viewBox.height || 0) / 2), 125);
+
+  assert.equal(getProjectMapHighlightState('non-existent-project'), null);
+});
+
+test('buildProjectSummaryPdfBytes generates valid PDF 1.4 documents with technical specs and exact xref offset', () => {
+  for (const project of COMPLETED_PROJECTS_GALLERY) {
+    const filename = getProjectSummaryFilename(project);
+    assert.ok(filename.endsWith('-project-summary.pdf'));
+    assert.ok(!filename.includes(' '));
+
+    const pdfBytes = buildProjectSummaryPdfBytes(project.id);
+    assert.ok(pdfBytes instanceof Uint8Array);
+    assert.ok(pdfBytes.length > 1500);
+
+    const text = new TextDecoder().decode(pdfBytes);
+    assert.ok(text.startsWith('%PDF-1.4\n'));
+    assert.ok(text.includes('TECHNICAL SPECIFICATIONS'));
+    assert.ok(text.includes('ESTIMATED COMPLETION TIME'));
+    assert.ok(text.includes(project.estimatedCompletionTime));
+    assert.ok(text.includes('ENGINEERING HIGHLIGHTS & DELIVERED SCOPE'));
+    assert.ok(text.includes(project.title.replace(/[\u2013\u2014]/g, '-')));
+    assert.ok(text.includes('0340 9301260'));
+    assert.ok(text.trimEnd().endsWith('%%EOF'));
+
+    const match = text.match(/startxref\n(\d+)\n%%EOF/);
+    assert.ok(match, 'PDF should include numeric startxref offset');
+    const xrefOffset = Number(match[1]);
+    const sliceAtOffset = new TextDecoder().decode(pdfBytes.slice(xrefOffset, xrefOffset + 4));
+    assert.equal(sliceAtOffset, 'xref');
+  }
+
+  assert.equal(buildProjectSummaryPdfBytes('missing-project-id'), null);
+});
+
+
+
 

@@ -26,7 +26,12 @@ import {
   filterCompletedProjects,
   getGalleryCategoryCounts,
   getLightboxNavigationState,
-} from './engineeringLogic.js?v=20261202';
+  getProjectMapHighlightState,
+  getProjectSummaryFilename,
+  buildProjectSummaryPdfBytes,
+  CLIENT_FEEDBACK_QUOTES,
+  getFeedbackCarouselState,
+} from './engineeringLogic.js?v=20261208';
 import {
   QUICK_CHAT_PROMPTS,
   buildQuoteNotesFromChat,
@@ -1803,8 +1808,11 @@ function initApp() {
   const lightboxTitle = document.getElementById('lightboxTitle');
   const lightboxLocation = document.getElementById('lightboxLocation');
   const lightboxSummary = document.getElementById('lightboxSummary');
+  const lightboxCompletionTime = document.getElementById('lightboxCompletionTime');
   const lightboxDeliverables = document.getElementById('lightboxDeliverables');
   const lightboxThumbnails = document.getElementById('lightboxThumbnails');
+  const lightboxDownloadPdfBtn = document.getElementById('lightboxDownloadPdfBtn');
+  const lightboxDownloadPdfLabel = document.getElementById('lightboxDownloadPdfLabel');
   const lightboxInquireBtn = document.getElementById('lightboxInquireBtn');
 
   const galleryState = {
@@ -1861,6 +1869,9 @@ function initApp() {
     if (lightboxTitle) lightboxTitle.textContent = project.title;
     if (lightboxLocation) lightboxLocation.textContent = project.location;
     if (lightboxSummary) lightboxSummary.textContent = project.summary;
+    if (lightboxCompletionTime) {
+      lightboxCompletionTime.textContent = project.estimatedCompletionTime || 'On Request';
+    }
     if (lightboxFallbackTitle) lightboxFallbackTitle.textContent = project.title;
 
     if (lightboxImage) {
@@ -1895,6 +1906,17 @@ function initApp() {
       lightboxNextBtn.disabled = disableStep;
       lightboxNextBtn.classList.toggle('opacity-40', disableStep);
       lightboxNextBtn.classList.toggle('pointer-events-none', disableStep);
+    }
+
+    if (lightboxDownloadPdfBtn) {
+      lightboxDownloadPdfBtn.setAttribute(
+        'aria-label',
+        `Download PDF project summary for ${project.title}`
+      );
+      lightboxDownloadPdfBtn.setAttribute('data-project-id', project.id);
+    }
+    if (lightboxDownloadPdfLabel) {
+      lightboxDownloadPdfLabel.textContent = 'Download Project Summary';
     }
 
     if (lightboxThumbnails) {
@@ -2055,13 +2077,39 @@ function initApp() {
               </p>
             </div>
 
-            <div class="pt-3.5 border-t border-slate-800 flex items-center justify-between gap-3">
-              <span class="text-xs text-slate-400 truncate">${project.deliverables[0]}</span>
+            <div class="pt-3.5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <button
+                  type="button"
+                  data-view-on-map="${project.id}"
+                  aria-label="View ${project.title} (${project.location}) on Pakistan map"
+                  class="inline-flex items-center gap-1 text-xs font-medium text-slate-300 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                >
+                  <svg class="w-3.5 h-3.5 shrink-0 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z" />
+                    <circle cx="12" cy="11" r="2.2" />
+                  </svg>
+                  <span>View on Map</span>
+                </button>
+                <span aria-hidden="true" class="h-3.5 w-px bg-slate-700/80 shrink-0"></span>
+                <button
+                  type="button"
+                  data-zoom-to-region="${project.id}"
+                  aria-label="Zoom Pakistan map to ${project.title} region (${project.location})"
+                  class="inline-flex items-center gap-1 text-xs font-medium text-amber-300 hover:text-amber-200 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                >
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="6.5" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 8.5v5M8.5 11h5M20 20l-4.2-4.2" />
+                  </svg>
+                  <span>Zoom to Region</span>
+                </button>
+              </div>
               <button
                 type="button"
                 data-open-lightbox="${project.id}"
                 aria-label="Inspect ${project.title} in full-screen viewer"
-                class="text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                class="text-xs font-semibold text-amber-400 hover:text-amber-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
               >
                 Full Screen &rarr;
               </button>
@@ -2095,6 +2143,75 @@ function initApp() {
         }
       });
     });
+
+    projectGalleryGrid.querySelectorAll('button[data-view-on-map]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const projectId = btn.getAttribute('data-view-on-map');
+        if (projectId) {
+          focusProjectOnMap(projectId, { mode: 'overview' });
+        }
+      });
+    });
+
+    projectGalleryGrid.querySelectorAll('button[data-zoom-to-region]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const projectId = btn.getAttribute('data-zoom-to-region');
+        if (projectId) {
+          focusProjectOnMap(projectId, { mode: 'region' });
+        }
+      });
+    });
+  }
+
+  let mapHighlightRingTimerId = null;
+  let mapHighlightTooltipTimerId = null;
+
+  function focusProjectOnMap(projectId, { mode = 'region' } = {}) {
+    const highlight = getProjectMapHighlightState(projectId, {
+      projects: COMPLETED_PROJECTS_GALLERY,
+      mode,
+    });
+    if (!highlight) return;
+
+    if (galleryState.lightboxOpen) {
+      closeProjectLightbox();
+    }
+
+    applyCoverageSelection(highlight.selection, 'hub');
+    animateToViewBox(highlight.viewBox);
+    startHubPingCycle({ initialHubId: highlight.hubId });
+
+    if (mapHubSummary && highlight.selection.selectedHub) {
+      const prefix =
+        highlight.mode === 'region'
+          ? `Regional Zoom (${Math.round(highlight.viewBox.zoom * 100)}%)`
+          : 'Featured Project';
+      mapHubSummary.textContent = `${prefix}: ${highlight.project.title} (${highlight.project.location}) — ${highlight.selection.selectedHub.summary}`;
+    }
+
+    const serviceAreasSection = document.getElementById('service-areas');
+    if (serviceAreasSection) {
+      serviceAreasSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    if (pakistanMapCard) {
+      pakistanMapCard.classList.add('ring-2', 'ring-amber-500/70');
+      if (mapHighlightRingTimerId !== null) {
+        window.clearTimeout(mapHighlightRingTimerId);
+      }
+      mapHighlightRingTimerId = window.setTimeout(() => {
+        pakistanMapCard.classList.remove('ring-2', 'ring-amber-500/70');
+        mapHighlightRingTimerId = null;
+      }, 1800);
+    }
+
+    if (mapHighlightTooltipTimerId !== null) {
+      window.clearTimeout(mapHighlightTooltipTimerId);
+    }
+    mapHighlightTooltipTimerId = window.setTimeout(() => {
+      showHubTooltip(highlight.hubId);
+      mapHighlightTooltipTimerId = null;
+    }, 280);
   }
 
   if (lightboxImage) {
@@ -2157,6 +2274,49 @@ function initApp() {
     );
   }
 
+  let pdfDownloadFeedbackTimerId = null;
+
+  if (lightboxDownloadPdfBtn) {
+    lightboxDownloadPdfBtn.addEventListener('click', () => {
+      const activeProject = COMPLETED_PROJECTS_GALLERY.find(
+        (item) => item.id === galleryState.activeProjectId
+      );
+      if (!activeProject) return;
+
+      const pdfBytes = buildProjectSummaryPdfBytes(activeProject, COMPLETED_PROJECTS_GALLERY);
+      if (!pdfBytes) return;
+
+      const filename = getProjectSummaryFilename(activeProject, COMPLETED_PROJECTS_GALLERY);
+      const blob = new Blob([pdfBytes], { type: 'application/pdf' });
+      const blobUrl = URL.createObjectURL(blob);
+
+      const link = document.createElement('a');
+      link.href = blobUrl;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      window.setTimeout(() => {
+        URL.revokeObjectURL(blobUrl);
+      }, 1500);
+
+      lightboxDownloadPdfBtn.setAttribute('data-last-download', filename);
+      if (lightboxDownloadPdfLabel) {
+        lightboxDownloadPdfLabel.textContent = 'Summary PDF Downloaded';
+      }
+      if (pdfDownloadFeedbackTimerId !== null) {
+        window.clearTimeout(pdfDownloadFeedbackTimerId);
+      }
+      pdfDownloadFeedbackTimerId = window.setTimeout(() => {
+        if (lightboxDownloadPdfLabel) {
+          lightboxDownloadPdfLabel.textContent = 'Download Project Summary';
+        }
+        pdfDownloadFeedbackTimerId = null;
+      }, 2200);
+    });
+  }
+
   if (lightboxInquireBtn) {
     lightboxInquireBtn.addEventListener('click', () => {
       const activeProject = COMPLETED_PROJECTS_GALLERY.find(
@@ -2212,9 +2372,254 @@ function initApp() {
     }
   });
 
+  // 10. Client Feedback Carousel (Nationwide Project-Specific Testimonials)
+  const feedbackCarouselViewport = document.getElementById('feedbackCarouselViewport');
+  const feedbackCarouselTrack = document.getElementById('feedbackCarouselTrack');
+  const feedbackCityNav = document.getElementById('feedbackCityNav');
+  const feedbackCounter = document.getElementById('feedbackCounter');
+  const feedbackPrevBtn = document.getElementById('feedbackPrevBtn');
+  const feedbackNextBtn = document.getElementById('feedbackNextBtn');
+  const feedbackAutoplayBtn = document.getElementById('feedbackAutoplayBtn');
+
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const feedbackState = {
+    activeIndex: 0,
+    visibleCount: window.innerWidth >= 1024 ? 2 : 1,
+    isPaused: prefersReducedMotion,
+    isHovered: false,
+    timerId: null,
+    touchStartX: null,
+  };
+
+  function getResponsiveFeedbackCount() {
+    return window.innerWidth >= 1024 ? 2 : 1;
+  }
+
+  function syncFeedbackAutoplayButton() {
+    if (!feedbackAutoplayBtn) return;
+    feedbackAutoplayBtn.setAttribute('aria-pressed', feedbackState.isPaused ? 'true' : 'false');
+    feedbackAutoplayBtn.setAttribute(
+      'aria-label',
+      feedbackState.isPaused
+        ? 'Resume automatic feedback rotation'
+        : 'Pause automatic feedback rotation'
+    );
+    feedbackAutoplayBtn.textContent = feedbackState.isPaused ? 'Play' : 'Pause';
+  }
+
+  function stopFeedbackAutoplayTimer() {
+    if (feedbackState.timerId !== null) {
+      clearInterval(feedbackState.timerId);
+      feedbackState.timerId = null;
+    }
+  }
+
+  function startFeedbackAutoplayTimer() {
+    stopFeedbackAutoplayTimer();
+    if (feedbackState.isPaused || feedbackState.isHovered) return;
+    feedbackState.timerId = setInterval(() => {
+      updateFeedbackCarousel('next');
+    }, 7000);
+  }
+
+  function renderFeedbackCarousel() {
+    const state = getFeedbackCarouselState({
+      items: CLIENT_FEEDBACK_QUOTES,
+      activeIndex: feedbackState.activeIndex,
+      visibleCount: feedbackState.visibleCount,
+      direction: 'current',
+    });
+
+    feedbackState.activeIndex = state.activeIndex;
+
+    if (feedbackCounter) {
+      feedbackCounter.textContent = state.rangeLabel;
+    }
+
+    if (feedbackCarouselTrack) {
+      feedbackCarouselTrack.innerHTML = state.visibleItems
+        .map(
+          (item) => `
+          <article
+            data-feedback-id="${item.id}"
+            class="bg-paper border border-slate-200 rounded-xl p-6 sm:p-8 flex flex-col justify-between gap-6"
+          >
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500">
+                <span class="font-semibold text-amber-800">${item.city}</span>
+                <span aria-hidden="true" class="text-slate-400">&middot;</span>
+                <span class="font-medium text-slate-700">${item.projectType}</span>
+              </div>
+
+              <blockquote class="font-display text-base sm:text-[1.0625rem] font-medium text-ink leading-relaxed">
+                &ldquo;${item.quote}&rdquo;
+              </blockquote>
+            </div>
+
+            <footer class="pt-5 border-t border-slate-200 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <div class="min-w-0">
+                <div class="font-display text-sm font-bold text-ink">${item.clientName}</div>
+                <div class="text-xs text-slate-500 mt-0.5">
+                  ${item.clientRole} &middot; ${item.city}, ${item.province}
+                </div>
+              </div>
+              <div class="shrink-0 sm:text-right">
+                <div class="text-xs font-mono text-slate-600 whitespace-nowrap">${item.projectScope}</div>
+                <div class="text-[11px] font-mono text-slate-400 tabular-nums mt-0.5">Delivered ${item.year}</div>
+              </div>
+            </footer>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    if (feedbackCityNav) {
+      const visibleIndexes = new Set(state.visibleItems.map((entry) => entry.slideIndex));
+      feedbackCityNav.innerHTML = CLIENT_FEEDBACK_QUOTES.map((item, idx) => {
+        const isPrimary = idx === state.activeIndex;
+        const isVisible = visibleIndexes.has(idx);
+        return `
+          <button
+            type="button"
+            role="tab"
+            data-feedback-index="${idx}"
+            aria-selected="${isPrimary ? 'true' : 'false'}"
+            aria-label="Show client feedback from ${item.city} (${item.projectType})"
+            class="px-3 py-2 rounded-md text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 ${
+              isPrimary
+                ? 'font-semibold bg-slate-900 text-white'
+                : isVisible
+                  ? 'font-medium bg-slate-100 text-slate-900 hover:bg-slate-200'
+                  : 'font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+            }"
+          >
+            ${item.city}
+          </button>
+        `;
+      }).join('');
+
+      feedbackCityNav.querySelectorAll('button[data-feedback-index]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetIndex = Number(btn.getAttribute('data-feedback-index'));
+          if (Number.isFinite(targetIndex)) {
+            updateFeedbackCarousel('goto', targetIndex);
+          }
+        });
+      });
+    }
+  }
+
+  function updateFeedbackCarousel(direction = 'next', targetIndex = null) {
+    const nextState = getFeedbackCarouselState({
+      items: CLIENT_FEEDBACK_QUOTES,
+      activeIndex: feedbackState.activeIndex,
+      visibleCount: feedbackState.visibleCount,
+      direction,
+      targetIndex,
+    });
+    feedbackState.activeIndex = nextState.activeIndex;
+
+    if (feedbackCarouselTrack && !prefersReducedMotion) {
+      feedbackCarouselTrack.classList.add('opacity-0');
+      setTimeout(() => {
+        renderFeedbackCarousel();
+        feedbackCarouselTrack.classList.remove('opacity-0');
+      }, 90);
+    } else {
+      renderFeedbackCarousel();
+    }
+
+    startFeedbackAutoplayTimer();
+  }
+
+  if (feedbackPrevBtn) {
+    feedbackPrevBtn.addEventListener('click', () => updateFeedbackCarousel('prev'));
+  }
+
+  if (feedbackNextBtn) {
+    feedbackNextBtn.addEventListener('click', () => updateFeedbackCarousel('next'));
+  }
+
+  if (feedbackAutoplayBtn) {
+    feedbackAutoplayBtn.addEventListener('click', () => {
+      feedbackState.isPaused = !feedbackState.isPaused;
+      syncFeedbackAutoplayButton();
+      if (feedbackState.isPaused) {
+        stopFeedbackAutoplayTimer();
+      } else {
+        startFeedbackAutoplayTimer();
+      }
+    });
+  }
+
+  if (feedbackCarouselViewport) {
+    feedbackCarouselViewport.addEventListener('mouseenter', () => {
+      feedbackState.isHovered = true;
+      stopFeedbackAutoplayTimer();
+    });
+    feedbackCarouselViewport.addEventListener('mouseleave', () => {
+      feedbackState.isHovered = false;
+      startFeedbackAutoplayTimer();
+    });
+    feedbackCarouselViewport.addEventListener('focusin', () => {
+      feedbackState.isHovered = true;
+      stopFeedbackAutoplayTimer();
+    });
+    feedbackCarouselViewport.addEventListener('focusout', () => {
+      feedbackState.isHovered = false;
+      startFeedbackAutoplayTimer();
+    });
+    feedbackCarouselViewport.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        updateFeedbackCarousel('next');
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        updateFeedbackCarousel('prev');
+      }
+    });
+    feedbackCarouselViewport.addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length === 1) {
+          feedbackState.touchStartX = e.touches[0].clientX;
+        }
+      },
+      { passive: true }
+    );
+    feedbackCarouselViewport.addEventListener(
+      'touchend',
+      (e) => {
+        if (feedbackState.touchStartX === null || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - feedbackState.touchStartX;
+        feedbackState.touchStartX = null;
+        if (Math.abs(dx) > 48) {
+          updateFeedbackCarousel(dx < 0 ? 'next' : 'prev');
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  window.addEventListener('resize', () => {
+    const nextVisible = getResponsiveFeedbackCount();
+    if (nextVisible !== feedbackState.visibleCount) {
+      feedbackState.visibleCount = nextVisible;
+      renderFeedbackCarousel();
+    }
+  });
+
   // Initial Renders
   renderServices('all');
   renderProjectGallery('all');
+  syncFeedbackAutoplayButton();
+  renderFeedbackCarousel();
+  startFeedbackAutoplayTimer();
   syncTierLabels();
   syncSliderBounds();
   renderEstimator();
