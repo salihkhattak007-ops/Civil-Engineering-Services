@@ -1,0 +1,2287 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Civil Engineering Services | Muhammad Salih Khattak — All Over Pakistan</title>
+  <meta name="description" content="Architectural and structural drawings, 3D visualization, topographic surveying, BOQ estimation, bar bending schedules, rate analysis, IPC billing, and site supervision all over Pakistan, headquartered in Karak, KPK." />
+  <meta property="og:title" content="Civil Engineering Services | Muhammad Salih Khattak — All Over Pakistan" />
+  <meta property="og:description" content="Precision civil engineering consultancy, drafting, quantity estimation, BBS, and field construction supervision serving clients all over Pakistan." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0C1322" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230C1322'/%3E%3Cpath d='M16 44V20l16 14 16-14v24' fill='none' stroke='%23F59E0B' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            sans: ['"Public Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            ink: '#0C1322',
+            paper: '#F7F8FA',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .text-balance {
+      text-wrap: balance;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .blueprint-subtle {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    #pakistanCoverageMap {
+      overflow: visible;
+    }
+    #pakistanCoverageMap .map-province {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(1);
+      filter: drop-shadow(0 0 0 rgba(245, 158, 11, 0));
+      transition:
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        fill 220ms ease,
+        stroke 220ms ease,
+        stroke-width 220ms ease;
+    }
+    #pakistanCoverageMap .map-province[data-selected="true"] {
+      filter: drop-shadow(0 0 7px rgba(245, 158, 11, 0.38));
+    }
+    #pakistanCoverageMap .map-province:hover,
+    #pakistanCoverageMap .map-province:focus-visible {
+      transform: scale(1.032);
+      fill: #4A3114;
+      stroke: #FBBF24;
+      stroke-width: 1.9;
+      filter:
+        drop-shadow(0 0 10px rgba(245, 158, 11, 0.58))
+        drop-shadow(0 0 3px rgba(251, 191, 36, 0.45));
+    }
+    @keyframes hubPingRipple {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.85;
+        stroke-width: 1.8;
+      }
+      70% {
+        opacity: 0.28;
+      }
+      100% {
+        transform: scale(2.85);
+        opacity: 0;
+        stroke-width: 0.7;
+      }
+    }
+    @keyframes hubRingFocus {
+      0% {
+        transform: scale(1);
+      }
+      32% {
+        transform: scale(1.24);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+    @keyframes hubCorePulse {
+      0% {
+        transform: scale(1);
+      }
+      28% {
+        transform: scale(1.28);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+    #pakistanCoverageMap .hub-ping,
+    #pakistanCoverageMap .hub-ring,
+    #pakistanCoverageMap .hub-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    #pakistanCoverageMap .hub-ping {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #pakistanCoverageMap .map-hub[data-ping-active="true"] .hub-ping {
+      animation: hubPingRipple 1100ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    #pakistanCoverageMap .map-hub[data-ping-active="true"] .hub-ring {
+      animation: hubRingFocus 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #pakistanCoverageMap .map-hub[data-ping-active="true"] .hub-dot {
+      animation: hubCorePulse 1100ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #pakistanCoverageMap .map-hub:hover .hub-ring,
+    #pakistanCoverageMap .map-hub:focus-visible .hub-ring {
+      stroke: #FBBF24;
+      stroke-width: 2;
+      opacity: 1;
+    }
+    #pakistanCoverageMap [data-hub-link] {
+      transition: opacity 260ms ease, stroke-width 260ms ease, stroke 260ms ease;
+    }
+    #pakistanCoverageMap [data-hub-link][data-ping-link="true"] {
+      stroke: #FBBF24;
+      opacity: 0.92;
+      stroke-width: 1.5;
+    }
+    #pakistanCoverageMap #mapProvinceTooltip {
+      transition: opacity 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 8px 16px rgba(2, 6, 23, 0.72));
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+      #pakistanCoverageMap .map-province:hover,
+      #pakistanCoverageMap .map-province:focus-visible {
+        transform: none;
+      }
+      #pakistanCoverageMap .map-hub[data-ping-active="true"] .hub-ping,
+      #pakistanCoverageMap .map-hub[data-ping-active="true"] .hub-ring,
+      #pakistanCoverageMap .map-hub[data-ping-active="true"] .hub-dot {
+        animation: none !important;
+      }
+    }
+    .chat-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-paper text-slate-900 font-sans antialiased selection:bg-amber-600 selection:text-white">
+
+  <!-- Top Navigation Bar (Strict 3-Zone Contract: Brand Wordmark — 5 Nav Links — 1 Primary Action) -->
+  <header class="sticky top-0 z-40 h-16 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3 lg:gap-8">
+      <!-- Zone 1: Clean single-element wordmark -->
+      <a href="#top" class="font-display text-[15px] sm:text-lg font-bold tracking-tight text-ink whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-700">
+        Civil Engineering Services
+      </a>
+
+      <!-- Zone 2: 5 concise single-line navigation links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-600" aria-label="Main navigation">
+        <a href="#services" class="hover:text-ink transition-colors py-1 border-b-2 border-transparent hover:border-amber-700 whitespace-nowrap shrink-0">Services</a>
+        <a href="#deliverables" class="hover:text-ink transition-colors py-1 border-b-2 border-transparent hover:border-amber-700 whitespace-nowrap shrink-0">Deliverables</a>
+        <a href="#projects" class="hover:text-ink transition-colors py-1 border-b-2 border-transparent hover:border-amber-700 whitespace-nowrap shrink-0">Projects</a>
+        <a href="#estimator" class="hover:text-ink transition-colors py-1 border-b-2 border-transparent hover:border-amber-700 whitespace-nowrap shrink-0">Estimator</a>
+        <a href="#service-areas" class="hover:text-ink transition-colors py-1 border-b-2 border-transparent hover:border-amber-700 whitespace-nowrap shrink-0">Coverage</a>
+      </nav>
+
+      <!-- Zone 3: Single Primary Action + Mobile Drawer Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a
+          href="#quote-form"
+          class="inline-flex items-center justify-center px-3 py-2 sm:px-4 rounded-lg bg-ink hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+        >
+          Request Quote
+        </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg text-slate-700 hover:text-ink hover:bg-slate-100 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileNav"
+        >
+          <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobileNav" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-1 text-sm font-medium shadow-lg" aria-label="Mobile navigation">
+      <a href="#services" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-ink">Services (8 Disciplines)</a>
+      <a href="#deliverables" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-ink">Technical Deliverables</a>
+      <a href="#projects" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-ink">Completed Projects Gallery</a>
+      <a href="#estimator" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-ink">Scope &amp; Area Estimator</a>
+      <a href="#workflow" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-ink">Engineering Process</a>
+      <a href="#service-areas" class="block px-3 py-2.5 rounded-lg text-slate-700 hover:bg-slate-100 hover:text-ink">Service Areas &amp; Hours</a>
+      <a href="tel:+923409301260" class="block px-3 py-2.5 rounded-lg text-amber-800 font-mono font-semibold hover:bg-amber-50">Call 0340 9301260</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section: Architectural Editorial 2-Column Split + Full-Width Practice Ledger -->
+    <section class="bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 lg:pt-14 lg:pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+          <!-- Left Column: Proposition & Primary Action -->
+          <div class="lg:col-span-6 flex flex-col justify-between py-1">
+            <div class="space-y-6">
+              <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-medium text-amber-800">
+                <span>Muhammad Salih Khattak</span>
+                <span aria-hidden="true" class="text-slate-300">·</span>
+                <span class="text-slate-600">Principal Civil Engineering Consultancy</span>
+                <span aria-hidden="true" class="text-slate-300">·</span>
+                <span class="text-slate-600">All Over Pakistan</span>
+              </div>
+
+              <h1 class="font-display text-3xl sm:text-4xl lg:text-[2.95rem] font-bold tracking-tight text-ink leading-[1.18] text-balance">
+                Civil Engineering, Structural Drafting &amp; Site Supervision Across Pakistan
+              </h1>
+
+              <p class="text-base text-slate-600 leading-relaxed max-w-xl">
+                Delivering clear, buildable architectural and structural drawings, 3D visualizations, topographic surveys, Bills of Quantities, bar bending schedules, rate analysis, IPC billing, and disciplined field supervision for residential, commercial, and road projects <strong class="text-ink font-semibold">all over Pakistan</strong>—including <strong class="text-ink font-semibold">KPK, Punjab, Islamabad, Sindh, Balochistan, AJK &amp; Gilgit-Baltistan</strong>.
+              </p>
+
+              <!-- Primary & Secondary Actions (Strict Single Primary CTA) -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+                <a
+                  href="https://wa.me/923409301260?text=Assalam-o-Alaikum%20Muhammad%20Salih%20Khattak%2C%20I%20would%20like%20to%20request%20a%20consultation%20from%20Civil%20Engineering%20Services."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-semibold text-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+                >
+                  <span>Request Estimate on WhatsApp</span>
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </a>
+
+                <a
+                  href="#estimator"
+                  class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-white hover:bg-slate-50 text-ink border border-slate-300 font-semibold text-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+                >
+                  <span>Calculate Project Scope</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Quiet Direct Line Metadata -->
+            <div class="pt-7 mt-7 border-t border-slate-200 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-600">
+              <span>Online Estimates</span>
+              <span aria-hidden="true" class="text-slate-300">·</span>
+              <span>Onsite Surveys &amp; Supervision</span>
+              <span aria-hidden="true" class="text-slate-300">·</span>
+              <a href="tel:+923409301260" class="font-mono font-semibold text-ink hover:text-amber-800 tabular-nums transition-colors">
+                0340 9301260
+              </a>
+              <span aria-hidden="true" class="text-slate-300">·</span>
+              <button
+                type="button"
+                id="heroOpenChatBtn"
+                class="font-semibold text-amber-800 hover:text-amber-900 underline underline-offset-4 decoration-amber-700/40 hover:decoration-amber-800 transition-colors cursor-pointer"
+              >
+                Ask Engineering Desk
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Column: Dominant 16:9 Architectural Hero Photograph -->
+          <div class="lg:col-span-6">
+            <div class="relative h-72 sm:h-96 lg:h-full min-h-[340px] rounded-xl overflow-hidden bg-ink border border-slate-200">
+              <img
+                src="/src/assets/images/hero_civil_engineering_1796095680726.jpg"
+                alt="Reinforced concrete structure under construction in Khyber Pakhtunkhwa with architectural blueprints and surveying tripod in foreground"
+                referrerPolicy="no-referrer"
+                data-fallback-id="heroImgFallback"
+                class="w-full h-full object-cover"
+              />
+              <div id="heroImgFallback" class="hidden absolute inset-0 bg-ink blueprint-subtle flex-col items-center justify-center p-8 text-center text-white">
+                <div class="font-display text-xl font-bold">Civil Engineering Services</div>
+                <div class="text-sm text-slate-300 mt-1">Structural Drafting, Surveying &amp; Field Supervision</div>
+              </div>
+              <!-- Measured Contrast Scrim for Office Anchor Caption -->
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/95 via-ink/75 to-transparent pt-16 px-5 pb-5 sm:px-6 sm:pb-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 text-white">
+                  <div>
+                    <div class="text-xs text-amber-300 font-semibold">Head Office &amp; Field Desk</div>
+                    <div class="text-sm sm:text-base font-semibold tracking-tight mt-0.5">
+                      Yaghi Musakan, Karak 27200, KPK
+                    </div>
+                  </div>
+                  <div class="font-mono text-xs text-slate-200 tabular-nums shrink-0">
+                    Sun–Sat · 09:00–17:00 PKT
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-Width 4-Column Practice Fact Strip (Directly Below Hero Split) -->
+        <div class="mt-10 pt-8 border-t border-slate-200 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+          <div>
+            <div class="font-mono text-2xl sm:text-3xl font-semibold text-ink tabular-nums">08</div>
+            <div class="text-sm font-semibold text-ink mt-1">Core Engineering Disciplines</div>
+            <div class="text-xs text-slate-500 mt-0.5">From floor plans to IPC billing</div>
+          </div>
+
+          <div>
+            <div class="font-mono text-2xl sm:text-3xl font-semibold text-ink tabular-nums">All Pakistan</div>
+            <div class="text-sm font-semibold text-ink mt-1">Nationwide Service Zone</div>
+            <div class="text-xs text-slate-500 mt-0.5">KPK, Punjab, Islamabad, Sindh, Balochistan, AJK &amp; GB</div>
+          </div>
+
+          <div>
+            <div class="font-mono text-2xl sm:text-3xl font-semibold text-ink tabular-nums">7 Days</div>
+            <div class="text-sm font-semibold text-ink mt-1">Weekly Consultancy Hours</div>
+            <div class="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">09:00 AM – 05:00 PM PKT</div>
+          </div>
+
+          <div>
+            <a href="tel:+923409301260" class="font-mono text-2xl sm:text-3xl font-semibold text-amber-800 hover:text-amber-700 tabular-nums transition-colors block">
+              0340 9301260
+            </a>
+            <div class="text-sm font-semibold text-ink mt-1">Direct Engineer Line</div>
+            <div class="text-xs text-slate-500 mt-0.5">Call or WhatsApp drawings &amp; dims</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Engineering Services Section -->
+    <section id="services" class="py-16 sm:py-20 bg-paper border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl">
+            <div class="text-sm font-semibold text-amber-800">Technical Disciplines</div>
+            <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight mt-1.5 text-balance">
+              Eight Civil Engineering Specialties Under One Desk
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+              Every package is coordinated across architectural intent, structural detailing, quantity accuracy, and practical field supervision so contractors and homeowners build without ambiguity.
+            </p>
+          </div>
+
+          <!-- Functional Segmented Filter Controls -->
+          <div class="flex flex-col items-start lg:items-end gap-2">
+            <div class="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-200/80 rounded-lg" role="group" aria-label="Filter services by engineering discipline">
+              <button
+                type="button"
+                data-filter="all"
+                aria-pressed="true"
+                class="service-filter-btn px-3.5 py-2 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs transition-colors whitespace-nowrap shrink-0"
+              >
+                All Disciplines (8)
+              </button>
+              <button
+                type="button"
+                data-filter="design"
+                aria-pressed="false"
+                class="service-filter-btn px-3.5 py-2 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+              >
+                Design &amp; 3D (3)
+              </button>
+              <button
+                type="button"
+                data-filter="estimation"
+                aria-pressed="false"
+                class="service-filter-btn px-3.5 py-2 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+              >
+                Survey, BOQ &amp; Billing (4)
+              </button>
+              <button
+                type="button"
+                data-filter="field"
+                aria-pressed="false"
+                class="service-filter-btn px-3.5 py-2 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+              >
+                Site Supervision (1)
+              </button>
+            </div>
+            <div id="activeServicesCount" class="text-xs text-slate-500 font-mono tabular-nums">
+              Showing 8 of 8 disciplines
+            </div>
+          </div>
+        </div>
+
+        <!-- Services Grid (Populated cleanly by js/app.js) -->
+        <div id="servicesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- Proof & Technical Deliverables Section (Claim-to-Proof Adjacency with Visuals + Live Sheet Samples) -->
+    <section id="deliverables" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <div class="text-sm font-semibold text-amber-800">Practice Output &amp; Field Standards</div>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight mt-1.5 text-balance">
+            Built for Site Clarity, Cost Control &amp; Structural Confidence
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+            Whether preparing drawings for a family residence in Karak or Islamabad, conducting a road corridor survey in KPK or Punjab, or verifying slab reinforcement on a commercial site anywhere in Pakistan, our deliverables are structured for direct use on site.
+          </p>
+        </div>
+
+        <!-- Engineering Codes & Quality Compliance Ledger -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-slate-200 border border-slate-200 rounded-xl overflow-hidden mb-10">
+          <div class="bg-paper px-5 py-4">
+            <div class="font-mono text-xs font-semibold text-amber-800 uppercase tracking-wider">BCP-2021 Seismic</div>
+            <div class="text-xs text-slate-600 mt-1 leading-relaxed">Zone-appropriate RCC framing, ties, and ductile detailing</div>
+          </div>
+          <div class="bg-paper px-5 py-4">
+            <div class="font-mono text-xs font-semibold text-amber-800 uppercase tracking-wider">ACI 318 · Grade 60</div>
+            <div class="text-xs text-slate-600 mt-1 leading-relaxed">Bar bending schedules, lap splices &amp; clear cover control</div>
+          </div>
+          <div class="bg-paper px-5 py-4">
+            <div class="font-mono text-xs font-semibold text-amber-800 uppercase tracking-wider">CSR / NHA Aligned</div>
+            <div class="text-xs text-slate-600 mt-1 leading-relaxed">Structured BOQ takeoffs, rate analysis &amp; IPC certification</div>
+          </div>
+          <div class="bg-paper px-5 py-4">
+            <div class="font-mono text-xs font-semibold text-amber-800 uppercase tracking-wider">Total Station Control</div>
+            <div class="text-xs text-slate-600 mt-1 leading-relaxed">Reduced-level grids, contours &amp; cut-fill road alignments</div>
+          </div>
+        </div>
+
+        <!-- 3-Column Editorial Visual Showcase -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-14">
+          <article class="flex flex-col border border-slate-200 rounded-xl overflow-hidden bg-paper">
+            <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
+              <img
+                src="/src/assets/images/showcase_structural_drafting_1796095681894.jpg"
+                alt="Architectural floor plans and reinforced concrete beam-column structural detail drawings on drafting desk"
+                referrerPolicy="no-referrer"
+                data-fallback-id="imgFallback1"
+                class="w-full h-full object-cover"
+              />
+              <div id="imgFallback1" class="hidden absolute inset-0 bg-slate-900 items-center justify-center p-6 text-center text-white text-sm font-medium">
+                Architectural &amp; Structural Drawing Set
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-xs text-slate-500">Working Documentation · Residential &amp; Plaza</div>
+                <h3 class="font-display text-lg font-semibold text-ink mt-1.5">
+                  Architectural &amp; RCC Structural Sets
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed mt-2">
+                  Coordinated floor plans, elevations, column-beam framing, foundation details, and 3D facade studies so masonry and steel teams work from one unambiguous drawing set.
+                </p>
+              </div>
+              <div class="pt-4 mt-4 border-t border-slate-200 text-xs font-mono text-slate-600 tabular-nums">
+                Format: Scaled PDF + CAD Working Sheets
+              </div>
+            </div>
+          </article>
+
+          <article class="flex flex-col border border-slate-200 rounded-xl overflow-hidden bg-paper">
+            <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
+              <img
+                src="/src/assets/images/showcase_topographic_survey_1796095683398.jpg"
+                alt="Total station topographic surveying instrument overlooking mountain terrain and road alignment in Khyber Pakhtunkhwa"
+                referrerPolicy="no-referrer"
+                data-fallback-id="imgFallback2"
+                class="w-full h-full object-cover"
+              />
+              <div id="imgFallback2" class="hidden absolute inset-0 bg-slate-900 items-center justify-center p-6 text-center text-white text-sm font-medium">
+                Topographic Surveying &amp; Alignment
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-xs text-slate-500">Field Geometry · Plots &amp; Road Corridors</div>
+                <h3 class="font-display text-lg font-semibold text-ink mt-1.5">
+                  Topographic Surveys &amp; Earthwork Levels
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed mt-2">
+                  Accurate ground levels, boundary verification, contour intervals, and longitudinal road profiles that anchor drainage slopes and cut-fill BOQ quantities before excavation starts.
+                </p>
+              </div>
+              <div class="pt-4 mt-4 border-t border-slate-200 text-xs font-mono text-slate-600 tabular-nums">
+                Output: Contour Plan + Cross-Section Profiles
+              </div>
+            </div>
+          </article>
+
+          <article class="flex flex-col border border-slate-200 rounded-xl overflow-hidden bg-paper">
+            <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden">
+              <img
+                src="/src/assets/images/showcase_site_supervision_1796095684636.jpg"
+                alt="Reinforced concrete slab steel bar bending grid arranged cleanly in timber formwork prior to concrete pour"
+                referrerPolicy="no-referrer"
+                data-fallback-id="imgFallback3"
+                class="w-full h-full object-cover"
+              />
+              <div id="imgFallback3" class="hidden absolute inset-0 bg-slate-900 items-center justify-center p-6 text-center text-white text-sm font-medium">
+                Pre-Pour Reinforcement &amp; Site Inspection
+              </div>
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-xs text-slate-500">Field Quality Control · Steel &amp; Concrete</div>
+                <h3 class="font-display text-lg font-semibold text-ink mt-1.5">
+                  Bar Bending Verification &amp; Pour Supervision
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed mt-2">
+                  Pre-pour inspections checking bar diameters, clear cover, cranking, lap lengths, shuttering plumbness, concrete mix proportioning, and running IPC measurements.
+                </p>
+              </div>
+              <div class="pt-4 mt-4 border-t border-slate-200 text-xs font-mono text-slate-600 tabular-nums">
+                Checks: Layout · Rebar · Formwork · Pour · IPC
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Technical Deliverable Sheet Preview -->
+        <div class="border border-slate-200 rounded-xl bg-paper p-6 sm:p-8">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+            <div class="max-w-lg">
+              <div class="text-xs font-semibold text-amber-800">Sample Documentation Structure</div>
+              <h3 class="font-display text-xl font-bold text-ink mt-1">
+                Inspect Typical Engineering Sheets
+              </h3>
+              <p class="text-sm text-slate-600 mt-1">
+                Illustrative formats showing how quantities, rebar schedules, and site checklists are delivered.
+              </p>
+            </div>
+
+            <div class="inline-flex flex-wrap sm:flex-nowrap items-center gap-1 p-1 bg-slate-200/80 rounded-lg self-start lg:self-auto shrink-0" role="tablist" aria-label="Sample technical deliverable formats">
+              <button
+                type="button"
+                role="tab"
+                aria-selected="true"
+                data-sample-tab="boq"
+                class="px-3.5 py-2 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs transition-colors whitespace-nowrap shrink-0"
+              >
+                BOQ Abstract
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-sample-tab="bbs"
+                class="px-3.5 py-2 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+              >
+                Bar Bending Schedule
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected="false"
+                data-sample-tab="checklist"
+                class="px-3.5 py-2 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+              >
+                Pre-Pour Checklist
+              </button>
+            </div>
+          </div>
+
+          <!-- Tab 1: BOQ Abstract -->
+          <div data-sample-panel="boq" class="pt-6 overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[600px]">
+              <thead>
+                <tr class="border-b border-slate-300 text-xs font-semibold text-slate-600">
+                  <th class="py-2.5 pr-4">Item</th>
+                  <th class="py-2.5 pr-4">Work Description (Illustrative 10-Marla Grey Structure)</th>
+                  <th class="py-2.5 pr-4">Unit</th>
+                  <th class="py-2.5 pr-4 text-right">Est. Qty</th>
+                  <th class="py-2.5 text-right">Basis</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm text-slate-800">
+                <tr>
+                  <td class="py-3 pr-4 font-mono text-xs text-slate-500 tabular-nums">1.01</td>
+                  <td class="py-3 pr-4 font-medium">Foundation Excavation in Ordinary / Hard Soil</td>
+                  <td class="py-3 pr-4 font-mono text-xs text-slate-600">Cft</td>
+                  <td class="py-3 pr-4 text-right font-mono tabular-nums">4,280</td>
+                  <td class="py-3 text-right text-xs text-slate-500">Drawing Takeoff</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-mono text-xs text-slate-500 tabular-nums">2.04</td>
+                  <td class="py-3 pr-4 font-medium">PCC Lean Concrete (1:4:8) Under Footings &amp; Floors</td>
+                  <td class="py-3 pr-4 font-mono text-xs text-slate-600">Cft</td>
+                  <td class="py-3 pr-4 text-right font-mono tabular-nums">960</td>
+                  <td class="py-3 text-right text-xs text-slate-500">Mix Ratio Schedule</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-mono text-xs text-slate-500 tabular-nums">3.02</td>
+                  <td class="py-3 pr-4 font-medium">RCC (1:2:4) Columns, Plinth/Roof Beams &amp; Slabs</td>
+                  <td class="py-3 pr-4 font-mono text-xs text-slate-600">Cft</td>
+                  <td class="py-3 pr-4 text-right font-mono tabular-nums">2,415</td>
+                  <td class="py-3 text-right text-xs text-slate-500">Structural Framing</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-mono text-xs text-slate-500 tabular-nums">4.01</td>
+                  <td class="py-3 pr-4 font-medium">Deformed Steel Reinforcement (Grade 60) incl. Bending</td>
+                  <td class="py-3 pr-4 font-mono text-xs text-slate-600">Ton</td>
+                  <td class="py-3 pr-4 text-right font-mono tabular-nums">6.85</td>
+                  <td class="py-3 text-right text-xs text-slate-500">Cross-Checked w/ BBS</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tab 2: Bar Bending Schedule -->
+          <div data-sample-panel="bbs" class="hidden pt-6 overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="border-b border-slate-300 text-xs font-semibold text-slate-600">
+                  <th class="py-2.5 pr-4">Bar Mark</th>
+                  <th class="py-2.5 pr-4">Structural Member &amp; Position</th>
+                  <th class="py-2.5 pr-4">Dia</th>
+                  <th class="py-2.5 pr-4 text-right">Cut Length</th>
+                  <th class="py-2.5 pr-4 text-right">Nos.</th>
+                  <th class="py-2.5 text-right">Total Weight</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-sm text-slate-800">
+                <tr>
+                  <td class="py-3 pr-4 font-mono text-xs text-amber-800 font-semibold tabular-nums">B1-T</td>
+                  <td class="py-3 pr-4 font-medium">Main Roof Beam (Top Longitudinal Bars, L-Hooks)</td>
+                  <td class="py-3 pr-4 font-mono text-xs tabular-nums">#5 (16mm)</td>
+                  <td class="py-3 pr-4 text-right font-mono tabular-nums">24.50 ft</td>
+                  <td class="py-3 pr-4 text-right font-mono tabular-nums">12</td>
+                  <td class="py-3 text-right font-mono tabular-nums">142.3 kg</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-mono text-xs text-amber-800 font-semibold tabular-nums">B1-ST</td>
+                  <td class="py-3 pr-4 font-medium">Beam Shear Stirrups @ 6" c/c (135° Seismic Hooks)</td>
+                  <td class="py-3 pr-4 font-mono text-xs tabular-nums">#3 (10mm)</td>
+                  <td class="py-3 pr-4 text-right font-mono tabular-nums">4.45 ft</td>
+                  <td class="py-3 pr-4 text-right font-mono tabular-nums">148</td>
+                  <td class="py-3 text-right font-mono tabular-nums">123.7 kg</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-mono text-xs text-amber-800 font-semibold tabular-nums">S1-M</td>
+                  <td class="py-3 pr-4 font-medium">Two-Way Roof Slab Main Bars @ 6" c/c Cranked</td>
+                  <td class="py-3 pr-4 font-mono text-xs tabular-nums">#4 (12mm)</td>
+                  <td class="py-3 pr-4 text-right font-mono tabular-nums">18.25 ft</td>
+                  <td class="py-3 pr-4 text-right font-mono tabular-nums">86</td>
+                  <td class="py-3 text-right font-mono tabular-nums">425.1 kg</td>
+                </tr>
+                <tr>
+                  <td class="py-3 pr-4 font-mono text-xs text-amber-800 font-semibold tabular-nums">C1-V</td>
+                  <td class="py-3 pr-4 font-medium">RCC Column Vertical Starter &amp; Floor Lift Bars</td>
+                  <td class="py-3 pr-4 font-mono text-xs tabular-nums">#6 (19mm)</td>
+                  <td class="py-3 pr-4 text-right font-mono tabular-nums">14.75 ft</td>
+                  <td class="py-3 pr-4 text-right font-mono tabular-nums">48</td>
+                  <td class="py-3 text-right font-mono tabular-nums">484.2 kg</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Tab 3: Pre-Pour Checklist -->
+          <div data-sample-panel="checklist" class="hidden pt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-lg bg-white border border-slate-200">
+              <div class="font-mono text-xs font-semibold text-amber-800">01. Formwork &amp; Leveling</div>
+              <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                Verify beam soffit levels, slab thickness gauges, tight joint sealing to prevent slurry leakage, and adequate vertical prop bracing prior to pour clearance.
+              </p>
+            </div>
+            <div class="p-4 rounded-lg bg-white border border-slate-200">
+              <div class="font-mono text-xs font-semibold text-amber-800">02. Reinforcement &amp; Cover Blocks</div>
+              <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                Confirm steel bar diameters, spacing, development/lap zones, stirrup hook angles, chair bars for top mesh, and mortar cover blocks (20mm slab / 40mm beam).
+              </p>
+            </div>
+            <div class="p-4 rounded-lg bg-white border border-slate-200">
+              <div class="font-mono text-xs font-semibold text-amber-800">03. MEP Sleeves &amp; Conduits</div>
+              <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                Check electrical fan boxes, PVC conduits, and plumbing cutouts so structural beam depths are never notched or compromised after concrete sets.
+              </p>
+            </div>
+            <div class="p-4 rounded-lg bg-white border border-slate-200">
+              <div class="font-mono text-xs font-semibold text-amber-800">04. Batching, Vibration &amp; Curing</div>
+              <p class="text-sm text-slate-700 mt-1.5 leading-relaxed">
+                Inspect aggregate cleanliness, water-cement ratio control, mechanical needle vibration to prevent honeycombing, and minimum 7–14 day ponding/curing protocol.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Completed Civil Engineering Projects Photo Gallery -->
+    <section id="projects" class="py-16 sm:py-20 bg-ink text-white border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-7">
+          <div class="text-sm font-semibold text-amber-400">Completed Works Archive</div>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight mt-1.5 text-balance">
+            Completed Civil Engineering Projects Across Pakistan
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-3 leading-relaxed">
+            Browse completed residential homes, multi-story commercial plazas, mountain road corridors, and industrial structures delivered from drawings through site handover. Select any photograph to inspect full-screen.
+          </p>
+        </div>
+
+        <!-- Functional Segmented Category Filters (Single-Row Desktop Bar) -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 mb-8">
+          <div
+            id="projectGalleryFilters"
+            class="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-lg self-start"
+            role="group"
+            aria-label="Filter completed projects by project type"
+          ></div>
+          <div id="activeProjectsCount" class="text-xs text-slate-400 font-mono tabular-nums whitespace-nowrap">
+            Showing 6 of 6 completed projects
+          </div>
+        </div>
+
+        <!-- Responsive Photo Gallery Grid (Populated dynamically by js/app.js) -->
+        <div id="projectGalleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Quick BOQ & Project Scope Estimator -->
+    <section id="estimator" class="py-16 sm:py-20 bg-paper border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-10">
+          <div class="text-sm font-semibold text-amber-800">Interactive Scope Planner</div>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight mt-1.5 text-balance">
+            Project Scope &amp; Dual-Standard Area Estimator
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+            Configure your project category, switch between <strong class="text-ink font-semibold">225 sq.ft. (Standard)</strong> and <strong class="text-ink font-semibold">272.25 sq.ft. (Revenue)</strong> Marla measurements, select required deliverables, and forward your structured brief directly to WhatsApp or the consultation form below.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+          <!-- Controls Panel -->
+          <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-7">
+            <!-- Step 1: Project Type -->
+            <div>
+              <div class="text-sm font-semibold text-ink mb-3">1. Select Project Type</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button
+                  type="button"
+                  data-project-type="Residential House"
+                  aria-pressed="true"
+                  class="project-type-btn px-4 py-3.5 rounded-lg border border-slate-900 bg-slate-900 text-white text-left transition-colors"
+                >
+                  <div class="text-sm font-semibold">Residential House</div>
+                  <div data-type-sub class="text-xs text-slate-300 mt-0.5">Home, portion or villa</div>
+                </button>
+                <button
+                  type="button"
+                  data-project-type="Commercial / Office"
+                  aria-pressed="false"
+                  class="project-type-btn px-4 py-3.5 rounded-lg border border-slate-200 hover:border-slate-400 bg-white text-slate-900 text-left transition-colors"
+                >
+                  <div class="text-sm font-semibold">Commercial / Office</div>
+                  <div data-type-sub class="text-xs text-slate-500 mt-0.5">Shops, plaza or office</div>
+                </button>
+                <button
+                  type="button"
+                  data-project-type="Road / Infrastructure"
+                  aria-pressed="false"
+                  class="project-type-btn px-4 py-3.5 rounded-lg border border-slate-200 hover:border-slate-400 bg-white text-slate-900 text-left transition-colors"
+                >
+                  <div class="text-sm font-semibold">Road / Infrastructure</div>
+                  <div data-type-sub class="text-xs text-slate-500 mt-0.5">Access road, culverts, site</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Building Configuration / Corridor Tier -->
+            <div>
+              <div id="scaleLabelHeading" class="text-sm font-semibold text-ink mb-3">2. Building Configuration</div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button
+                  type="button"
+                  data-scale-tier="standard"
+                  aria-pressed="false"
+                  class="scale-tier-btn px-3.5 py-2.5 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-slate-800 text-left transition-colors"
+                >
+                  <div data-tier-title class="text-sm font-semibold text-ink">Single Story</div>
+                  <div data-tier-sub class="text-xs text-slate-500 mt-0.5">Ground floor construction</div>
+                </button>
+                <button
+                  type="button"
+                  data-scale-tier="double"
+                  aria-pressed="true"
+                  class="scale-tier-btn px-3.5 py-2.5 rounded-lg border border-amber-700 bg-amber-50/70 text-slate-900 text-left transition-colors"
+                >
+                  <div data-tier-title class="text-sm font-semibold text-ink">Double Story</div>
+                  <div data-tier-sub class="text-xs text-slate-500 mt-0.5">Ground + first floor</div>
+                </button>
+                <button
+                  type="button"
+                  data-scale-tier="multi"
+                  aria-pressed="false"
+                  class="scale-tier-btn px-3.5 py-2.5 rounded-lg border border-slate-200 hover:border-slate-300 bg-white text-slate-800 text-left transition-colors"
+                >
+                  <div data-tier-title class="text-sm font-semibold text-ink">Multi-Story / Plaza</div>
+                  <div data-tier-sub class="text-xs text-slate-500 mt-0.5">Basement or 3+ levels</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 3: Covered / Site Area + Dual Marla Standard -->
+            <div class="pt-6 border-t border-slate-200 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <label for="areaInput" class="text-sm font-semibold text-ink">3. Plot / Site Area</label>
+
+                <div class="flex flex-wrap items-center gap-2">
+                  <!-- Marla Standard Switcher -->
+                  <div class="inline-flex items-center p-0.5 bg-slate-100 rounded-lg border border-slate-200" role="group" aria-label="Marla standard square footage">
+                    <button
+                      type="button"
+                      id="marlaStd225Btn"
+                      aria-pressed="true"
+                      class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs transition-colors whitespace-nowrap shrink-0"
+                    >
+                      225 sq.ft. Marla
+                    </button>
+                    <button
+                      type="button"
+                      id="marlaStd272Btn"
+                      aria-pressed="false"
+                      class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      272.25 sq.ft. Marla
+                    </button>
+                  </div>
+
+                  <!-- Unit Switcher -->
+                  <div class="inline-flex items-center p-0.5 bg-slate-100 rounded-lg border border-slate-200" role="group" aria-label="Area input unit">
+                    <button
+                      type="button"
+                      id="unitMarlaBtn"
+                      aria-pressed="true"
+                      class="px-3 py-1.5 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-xs transition-colors whitespace-nowrap shrink-0"
+                    >
+                      Marla
+                    </button>
+                    <button
+                      type="button"
+                      id="unitSqftBtn"
+                      aria-pressed="false"
+                      class="px-3 py-1.5 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors whitespace-nowrap shrink-0"
+                    >
+                      Sq. Ft.
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                <div class="sm:col-span-4">
+                  <input
+                    id="areaInput"
+                    type="number"
+                    min="1"
+                    max="500000"
+                    step="any"
+                    value="10"
+                    class="w-full px-3.5 py-2.5 rounded-lg bg-paper border border-slate-300 focus:bg-white focus:border-amber-700 focus:ring-2 focus:ring-amber-700/15 outline-none font-mono tabular-nums text-base font-semibold text-ink"
+                    aria-label="Site area numeric value"
+                  />
+                </div>
+                <div class="sm:col-span-8">
+                  <input
+                    id="areaSlider"
+                    type="range"
+                    min="1"
+                    max="100"
+                    step="0.5"
+                    value="10"
+                    class="w-full accent-amber-700 cursor-pointer"
+                    aria-label="Adjust site area slider"
+                  />
+                  <div class="flex justify-between text-[11px] font-mono text-slate-500 mt-1 tabular-nums">
+                    <span id="sliderMinLabel">1 Marla</span>
+                    <span id="sliderMidLabel">50 Marla</span>
+                    <span id="sliderMaxLabel">100 Marla</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs sm:text-sm">
+                <span class="text-slate-500">Live Area Conversion:</span>
+                <span id="areaConversionText" class="font-mono font-semibold text-ink tabular-nums">
+                  10.0 Marla = 2,250 sq. ft. · 209.0 sq. m. · 0.50 Kanal
+                </span>
+              </div>
+            </div>
+
+            <!-- Step 4: Deliverables -->
+            <div class="pt-6 border-t border-slate-200">
+              <div class="text-sm font-semibold text-ink mb-3">4. Required Engineering Deliverables</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <label class="flex items-start gap-3 p-3.5 rounded-lg border border-slate-200 hover:border-slate-400 bg-paper/60 cursor-pointer transition-colors">
+                  <input
+                    type="checkbox"
+                    id="delivDrawings"
+                    checked
+                    class="mt-0.5 w-4 h-4 rounded accent-amber-700"
+                  />
+                  <div>
+                    <div class="text-sm font-semibold text-ink">Drawings &amp; 3D Renders</div>
+                    <div class="text-xs text-slate-500">Architectural, structural &amp; 3D views</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-3.5 rounded-lg border border-slate-200 hover:border-slate-400 bg-paper/60 cursor-pointer transition-colors">
+                  <input
+                    type="checkbox"
+                    id="delivSurvey"
+                    class="mt-0.5 w-4 h-4 rounded accent-amber-700"
+                  />
+                  <div>
+                    <div class="text-sm font-semibold text-ink">Topographic Survey</div>
+                    <div class="text-xs text-slate-500">Ground levels, contours &amp; coordinates</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-3.5 rounded-lg border border-slate-200 hover:border-slate-400 bg-paper/60 cursor-pointer transition-colors">
+                  <input
+                    type="checkbox"
+                    id="delivBoqBbs"
+                    checked
+                    class="mt-0.5 w-4 h-4 rounded accent-amber-700"
+                  />
+                  <div>
+                    <div class="text-sm font-semibold text-ink">BOQ, BBS &amp; Rate Analysis</div>
+                    <div class="text-xs text-slate-500">Takeoffs, rebar cutting &amp; cost buildup</div>
+                  </div>
+                </label>
+
+                <label class="flex items-start gap-3 p-3.5 rounded-lg border border-slate-200 hover:border-slate-400 bg-paper/60 cursor-pointer transition-colors">
+                  <input
+                    type="checkbox"
+                    id="delivSupervision"
+                    class="mt-0.5 w-4 h-4 rounded accent-amber-700"
+                  />
+                  <div>
+                    <div class="text-sm font-semibold text-ink">Site Supervision &amp; IPC</div>
+                    <div class="text-xs text-slate-500">Pour inspections, QA &amp; billing</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Honest Engineering Disclaimer -->
+            <p class="pt-4 border-t border-slate-200 text-xs text-slate-500 leading-relaxed">
+              <strong class="text-slate-700 font-semibold">Indicative Planning Note:</strong> This calculator generates a preliminary technical scope and turnaround window. Final binding BOQs, Bar Bending Schedules, structural calculations, and site supervision schedules require approved drawings and physical site/soil verification.
+            </p>
+          </div>
+
+          <!-- Output Engineering Brief Card -->
+          <div class="lg:col-span-5 bg-ink text-white rounded-xl border border-slate-800 p-6 sm:p-8 space-y-6">
+            <div class="pb-5 border-b border-slate-800">
+              <div class="flex items-baseline justify-between gap-3 text-xs">
+                <span class="text-amber-400 font-medium">Indicative Engineering Brief</span>
+                <span id="estComplexityText" class="font-mono text-slate-300">Multi-Discipline</span>
+              </div>
+              <h3 id="estProjectTitle" class="font-display text-2xl font-bold text-white tracking-tight mt-2">
+                Residential House
+              </h3>
+              <div id="estScaleSubtitle" class="text-xs text-slate-400 mt-1 font-mono tabular-nums">
+                Double Story (Ground + First) · 225 sq.ft./Marla standard
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pb-5 border-b border-slate-800">
+              <div>
+                <div class="text-xs text-slate-400">Site Footprint</div>
+                <div id="estAreaDisplay" class="font-mono text-lg sm:text-xl font-semibold text-white tabular-nums mt-1">
+                  2,250 sq.ft.
+                </div>
+                <div id="estAreaSub" class="text-xs text-slate-400 font-mono tabular-nums mt-0.5">
+                  10.0 Marla (209 sq.m.)
+                </div>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400">Indicative Turnaround</div>
+                <div id="estTimelineDisplay" class="font-mono text-lg sm:text-xl font-semibold text-amber-400 tabular-nums mt-1">
+                  2–3 Weeks
+                </div>
+                <div id="estStageNote" class="text-xs text-slate-400 mt-0.5">
+                  Detailed engineering sheets &amp; BOQ/BBS
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-semibold text-slate-300 mb-3">Selected Technical Scope</div>
+              <ul id="estDeliverablesList" class="space-y-2.5"></ul>
+            </div>
+
+            <div class="pt-4 border-t border-slate-800 space-y-3">
+              <a
+                id="estWhatsAppLink"
+                href="https://wa.me/923409301260"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+              >
+                <span>Send Scope to WhatsApp</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+              </a>
+
+              <button
+                type="button"
+                id="applyScopeToFormBtn"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 font-semibold text-xs sm:text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+              >
+                <span>Load Scope into Consultation Form</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Engineering Methodology / 4-Stage Process -->
+    <section id="workflow" class="py-16 sm:py-20 bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <div class="text-sm font-semibold text-amber-800">Practice Methodology</div>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight mt-1.5 text-balance">
+            Four-Stage Engineering &amp; Supervision Workflow
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+            A disciplined progression from field geometry and design drafting through quantity control and verified on-site execution.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="pt-5 border-t-2 border-ink">
+            <div class="flex items-baseline justify-between gap-2 mb-3">
+              <span class="font-mono text-2xl font-semibold text-amber-800 tabular-nums">01</span>
+              <span class="text-xs text-slate-500">Baseline &amp; Levels</span>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-ink mb-2">Site Survey &amp; Project Brief</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Establish accurate plot dimensions, topographic elevations, boundary setbacks, and client functional requirements before drafting starts.
+            </p>
+          </div>
+
+          <div class="pt-5 border-t-2 border-slate-300">
+            <div class="flex items-baseline justify-between gap-2 mb-3">
+              <span class="font-mono text-2xl font-semibold text-amber-800 tabular-nums">02</span>
+              <span class="text-xs text-slate-500">Drawings &amp; 3D</span>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-ink mb-2">Architectural &amp; Structural Drafting</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Produce dimensioned architectural plans, 3D visual renders, and complete RCC structural framing and reinforcement details.
+            </p>
+          </div>
+
+          <div class="pt-5 border-t-2 border-slate-300">
+            <div class="flex items-baseline justify-between gap-2 mb-3">
+              <span class="font-mono text-2xl font-semibold text-amber-800 tabular-nums">03</span>
+              <span class="text-xs text-slate-500">Quantities &amp; Cost</span>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-ink mb-2">BOQ, BBS &amp; Rate Analysis</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Compute item-wise material takeoffs, steel bar cutting lengths, and market-aligned rate analysis for transparent budgeting and procurement.
+            </p>
+          </div>
+
+          <div class="pt-5 border-t-2 border-slate-300">
+            <div class="flex items-baseline justify-between gap-2 mb-3">
+              <span class="font-mono text-2xl font-semibold text-amber-800 tabular-nums">04</span>
+              <span class="text-xs text-slate-500">Quality &amp; Billing</span>
+            </div>
+            <h3 class="font-display text-lg font-semibold text-ink mb-2">Field Supervision &amp; IPC Billing</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Verify layout setting-out, steel fixing, and concrete pours on site while certifying running Interim Payment Certificates and variations.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nationwide Coverage & Interactive Pakistan Map -->
+    <section id="service-areas" class="py-16 sm:py-20 bg-ink text-white blueprint-subtle border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          <!-- Left: Nationwide Zone Selector & Details -->
+          <div class="lg:col-span-6 flex flex-col justify-between space-y-6">
+            <div>
+              <div class="text-sm font-semibold text-amber-400">Nationwide Service Coverage</div>
+              <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mt-1.5 text-balance">
+                Headquartered in Karak — Serving Projects All Over Pakistan
+              </h2>
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed mt-3">
+                Operating from <strong class="text-white font-semibold">Yaghi Musakan, Karak 27200</strong>, Muhammad Salih Khattak delivers architectural and structural drafting, 3D visualization, BOQ/BBS, rate analysis, IPC billing, and arranged field supervision across <strong class="text-white font-semibold">every province and territory of Pakistan</strong>. Select a region or click any hub on the map.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" role="group" aria-label="Select Pakistan service coverage region">
+              <button
+                type="button"
+                data-zone-btn="nationwide"
+                aria-pressed="true"
+                class="text-left p-4 rounded-xl border border-amber-500/80 bg-slate-800/90 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+              >
+                <div class="text-xs font-medium text-amber-400">All Over Pakistan</div>
+                <div class="font-display text-base font-bold text-white mt-0.5">Nationwide Consultancy</div>
+                <div class="text-xs text-slate-400 mt-1">Every province, Islamabad, AJK &amp; GB</div>
+              </button>
+
+              <button
+                type="button"
+                data-zone-btn="kpk"
+                aria-pressed="false"
+                class="text-left p-4 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/70 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+              >
+                <div class="text-xs font-medium text-slate-400">Headquarters &amp; Hub</div>
+                <div class="font-display text-base font-bold text-white mt-0.5">Karak &amp; KPK</div>
+                <div class="text-xs text-slate-400 mt-1">Karak, Peshawar, D.I. Khan &amp; Kohat</div>
+              </button>
+
+              <button
+                type="button"
+                data-zone-btn="punjab_isb"
+                aria-pressed="false"
+                class="text-left p-4 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/70 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+              >
+                <div class="text-xs font-medium text-slate-400">Capital &amp; Central</div>
+                <div class="font-display text-base font-bold text-white mt-0.5">Islamabad &amp; Punjab</div>
+                <div class="text-xs text-slate-400 mt-1">Islamabad, Rawalpindi, Lahore &amp; Multan</div>
+              </button>
+
+              <button
+                type="button"
+                data-zone-btn="south_north"
+                aria-pressed="false"
+                class="text-left p-4 rounded-xl border border-slate-800 hover:border-slate-700 bg-slate-900/70 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+              >
+                <div class="text-xs font-medium text-slate-400">South, West &amp; North</div>
+                <div class="font-display text-base font-bold text-white mt-0.5">Sindh, Balochistan, AJK &amp; GB</div>
+                <div class="text-xs text-slate-400 mt-1">Karachi, Quetta, Muzaffarabad &amp; Gilgit</div>
+              </button>
+            </div>
+
+            <!-- Dynamic Zone Detail Panel -->
+            <div class="p-5 sm:p-6 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2">
+              <div id="zoneDetailMode" class="text-xs font-medium text-amber-400">
+                Complete Remote Engineering Desk + Scheduled Onsite Mobilization Across Pakistan
+              </div>
+              <h3 id="zoneDetailTitle" class="font-display text-lg font-semibold text-white">
+                All Over Pakistan — Nationwide Engineering Coverage
+              </h3>
+              <p id="zoneDetailDesc" class="text-sm text-slate-300 leading-relaxed">
+                Supporting homeowners, builders, and civil contractors in every city across Pakistan with architectural and structural drawings, 3D exterior/interior views, BOQ takeoffs, Bar Bending Schedules (BBS), rate analysis, IPC billing, and arranged onsite supervision.
+              </p>
+              <div id="zoneDetailResponse" class="pt-1.5 font-mono text-xs text-slate-300 tabular-nums">
+                Online Estimates: Same Day · Site Mobilization: Scheduled Nationwide
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Lightweight SVG Map of Pakistan -->
+          <div id="pakistanMapCard" data-fullscreen="false" class="lg:col-span-6 bg-slate-900/95 border border-slate-800 rounded-xl p-5 sm:p-6 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800">
+              <div>
+                <div class="text-xs font-medium text-amber-400">Interactive Coverage Map</div>
+                <h3 class="font-display text-base font-semibold text-white mt-0.5">Pakistan Engineering Service Hubs</h3>
+              </div>
+
+              <!-- Map Zoom, Reset, Home, Share & Full Screen Toolbar -->
+              <div class="inline-flex flex-wrap items-center gap-0.5 sm:gap-1 bg-slate-950/80 border border-slate-800 rounded-lg p-1 shrink-0" role="group" aria-label="Pakistan map zoom and view controls">
+                <button
+                  type="button"
+                  id="mapZoomOutBtn"
+                  disabled
+                  aria-label="Zoom out map"
+                  title="Zoom out"
+                  class="w-6 sm:w-7 h-7 inline-flex items-center justify-center rounded-md text-slate-200 hover:text-white hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors focus-visible:outline-2 focus-visible:outline-amber-400 cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14" />
+                  </svg>
+                </button>
+                <span
+                  id="mapZoomLevel"
+                  class="px-1 min-w-[34px] sm:min-w-[42px] text-center font-mono text-[11px] font-medium text-slate-300 tabular-nums select-none"
+                  aria-live="polite"
+                >100%</span>
+                <button
+                  type="button"
+                  id="mapZoomInBtn"
+                  aria-label="Zoom in map"
+                  title="Zoom in"
+                  class="w-6 sm:w-7 h-7 inline-flex items-center justify-center rounded-md text-slate-200 hover:text-white hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors focus-visible:outline-2 focus-visible:outline-amber-400 cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" />
+                  </svg>
+                </button>
+                <span aria-hidden="true" class="w-px h-4 bg-slate-800 mx-0.5"></span>
+                <button
+                  type="button"
+                  id="mapZoomResetBtn"
+                  disabled
+                  aria-label="Reset map view"
+                  title="Reset map view"
+                  class="px-1.5 sm:px-2 h-7 inline-flex items-center justify-center rounded-md text-[11px] font-medium text-slate-200 hover:text-white hover:bg-slate-800 disabled:opacity-40 disabled:pointer-events-none transition-colors focus-visible:outline-2 focus-visible:outline-amber-400 cursor-pointer whitespace-nowrap"
+                >
+                  Reset
+                </button>
+                <button
+                  type="button"
+                  id="mapHomeBtn"
+                  aria-label="Center map to initial view and reset zoom to 100%"
+                  title="Home (Center map · 100%)"
+                  class="px-1.5 sm:px-2 h-7 inline-flex items-center gap-1 rounded-md text-[11px] font-medium text-slate-200 hover:text-white hover:bg-slate-800 transition-colors focus-visible:outline-2 focus-visible:outline-amber-400 cursor-pointer whitespace-nowrap"
+                >
+                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5M5.25 9.75V20a1 1 0 001 1h4.5v-5.5h2.5V21h4.5a1 1 0 001-1V9.75" />
+                  </svg>
+                  <span>Home</span>
+                </button>
+                <span aria-hidden="true" class="w-px h-4 bg-slate-800 mx-0.5"></span>
+                <button
+                  type="button"
+                  id="mapShareBtn"
+                  data-copied="false"
+                  aria-label="Share link to current map view"
+                  title="Copy link to current map view"
+                  class="w-6 sm:w-7 h-7 inline-flex items-center justify-center rounded-md text-slate-200 hover:text-white hover:bg-slate-800 transition-colors focus-visible:outline-2 focus-visible:outline-amber-400 cursor-pointer"
+                >
+                  <svg id="mapShareIcon" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                  </svg>
+                  <svg id="mapShareCheckIcon" class="w-3.5 h-3.5 shrink-0 hidden text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  id="mapFullscreenBtn"
+                  aria-pressed="false"
+                  aria-label="Enter full screen map view"
+                  title="Full Screen"
+                  class="px-1.5 sm:px-2.5 h-7 inline-flex items-center gap-1 sm:gap-1.5 rounded-md text-[11px] font-medium text-slate-200 hover:text-white hover:bg-slate-800 transition-colors focus-visible:outline-2 focus-visible:outline-amber-400 cursor-pointer whitespace-nowrap"
+                >
+                  <svg id="mapFsEnterIcon" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4h4M20 8V4h-4M4 16v4h4M20 16v4h-4" />
+                  </svg>
+                  <svg id="mapFsExitIcon" class="w-3.5 h-3.5 shrink-0 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 4v4H4M16 4v4h4M8 20v-4H4M16 20v-4h4" />
+                  </svg>
+                  <span id="mapFullscreenLabel">Full Screen</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Architectural Survey SVG Map Viewport -->
+            <div
+              id="pakistanMapViewport"
+              class="relative my-3 rounded-lg bg-slate-950/35 border border-slate-800/80 overflow-hidden flex items-center justify-center"
+            >
+              <div
+                id="mapInteractionHint"
+                class="pointer-events-none absolute top-2.5 left-3 z-10 text-[10px] font-mono text-slate-400/90 tracking-tight"
+              >
+                Click province/hub · + to inspect closely
+              </div>
+              <div
+                id="mapShareToast"
+                role="status"
+                aria-live="polite"
+                class="pointer-events-none hidden absolute top-2.5 right-3 z-10 px-2.5 py-1 rounded-md bg-slate-900/95 border border-amber-500/70 text-[10px] font-mono font-medium text-amber-300 shadow-sm"
+              >
+                Link copied
+              </div>
+              <svg
+                id="pakistanCoverageMap"
+                viewBox="0 0 480 440"
+                class="w-full max-w-[490px] h-auto select-none"
+                role="img"
+                aria-label="Interactive vector map of Pakistan showing Karak headquarters and major engineering service hubs across KPK, Punjab, Islamabad, Sindh, Balochistan, AJK, and Gilgit-Baltistan"
+              >
+                <!-- Subtle Survey Graticule Grid -->
+                <g stroke="#1E293B" stroke-width="0.75" stroke-dasharray="3 4" opacity="0.75">
+                  <line x1="80" y1="16" x2="80" y2="424" />
+                  <line x1="180" y1="16" x2="180" y2="424" />
+                  <line x1="280" y1="16" x2="280" y2="424" />
+                  <line x1="380" y1="16" x2="380" y2="424" />
+                  <line x1="20" y1="90" x2="460" y2="90" />
+                  <line x1="20" y1="190" x2="460" y2="190" />
+                  <line x1="20" y1="290" x2="460" y2="290" />
+                  <line x1="20" y1="390" x2="460" y2="390" />
+                </g>
+
+                <!-- Graticule Reference Ticks -->
+                <g fill="#475569" font-family="'IBM Plex Mono', monospace" font-size="9">
+                  <text x="24" y="86">35°N</text>
+                  <text x="24" y="186">31°N</text>
+                  <text x="24" y="286">28°N</text>
+                  <text x="24" y="386">25°N</text>
+                  <text x="72" y="434">63°E</text>
+                  <text x="172" y="434">67°E</text>
+                  <text x="272" y="434">71°E</text>
+                  <text x="372" y="434">75°E</text>
+                </g>
+
+                <!-- Interactive Province Silhouettes -->
+                <g id="mapProvincesGroup">
+                  <!-- Balochistan -->
+                  <path
+                    data-map-province="balochistan"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Balochistan province — Quetta and Gwadar coverage"
+                    d="M220,190 L242,196 L264,200 L252,211 L245,255 L252,294 L212,282 L190,323 L175,383 L123,377 L66,379 L48,379 L36,340 L38,267 L30,240 L72,243 L120,249 L168,208 Z"
+                    fill="#1E293B"
+                    stroke="#64748B"
+                    stroke-width="1.25"
+                    class="map-province cursor-pointer focus:outline-none"
+                  />
+                  <!-- Sindh -->
+                  <path
+                    data-map-province="sindh"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Sindh province — Karachi, Hyderabad and Sukkur coverage"
+                    d="M212,282 L252,294 L300,303 L285,348 L285,391 L277,406 L228,412 L193,412 L175,383 L190,323 Z"
+                    fill="#1E293B"
+                    stroke="#64748B"
+                    stroke-width="1.25"
+                    class="map-province cursor-pointer focus:outline-none"
+                  />
+                  <!-- Punjab & Islamabad -->
+                  <path
+                    data-map-province="punjab"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Punjab and Islamabad — Islamabad, Lahore and Multan coverage"
+                    d="M295,148 L316,138 L338,136 L350,148 L390,166 L372,202 L355,240 L330,275 L300,303 L252,294 L245,255 L252,211 L264,200 L285,193 Z"
+                    fill="#1E293B"
+                    stroke="#64748B"
+                    stroke-width="1.25"
+                    class="map-province cursor-pointer focus:outline-none"
+                  />
+                  <!-- Khyber Pakhtunkhwa -->
+                  <path
+                    data-map-province="kpk"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Khyber Pakhtunkhwa — Karak head office, Peshawar and D.I. Khan"
+                    d="M302,33 L320,33 L330,65 L352,83 L345,116 L338,136 L316,138 L295,148 L285,193 L264,200 L242,196 L252,165 L268,144 L255,119 L282,98 L287,60 Z"
+                    fill="#2B2318"
+                    stroke="#D97706"
+                    stroke-width="1.4"
+                    class="map-province cursor-pointer focus:outline-none"
+                  />
+                  <!-- Gilgit-Baltistan & AJK -->
+                  <path
+                    data-map-province="gb_ajk"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Gilgit-Baltistan and Azad Jammu and Kashmir coverage"
+                    d="M320,33 L355,24 L392,27 L424,46 L445,71 L420,98 L392,115 L367,140 L350,148 L338,136 L345,116 L352,83 L330,65 Z"
+                    fill="#1E293B"
+                    stroke="#64748B"
+                    stroke-width="1.25"
+                    class="map-province cursor-pointer focus:outline-none"
+                  />
+                </g>
+
+                <!-- Quiet Province Labels -->
+                <g fill="#94A3B8" font-family="'Public Sans', sans-serif" font-size="9.5" font-weight="600" letter-spacing="0.06em" pointer-events="none">
+                  <text x="108" y="308">BALOCHISTAN</text>
+                  <text x="224" y="352">SINDH</text>
+                  <text x="288" y="266">PUNJAB</text>
+                  <text x="276" y="88">KPK</text>
+                  <text x="368" y="86">GB / AJK</text>
+                </g>
+
+                <!-- Nationwide Engineering Dispatch Vectors from Karak HQ (285, 142) -->
+                <g id="mapLinksGroup" stroke="#D97706" stroke-width="1" stroke-dasharray="3 3" opacity="0.55" pointer-events="none">
+                  <line data-hub-link="peshawar" x1="285" y1="142" x2="295" y2="116" />
+                  <line data-hub-link="islamabad" x1="285" y1="142" x2="333" y2="125" />
+                  <line data-hub-link="lahore" x1="285" y1="142" x2="366" y2="189" />
+                  <line data-hub-link="multan" x1="285" y1="142" x2="295" y2="230" />
+                  <line data-hub-link="quetta" x1="285" y1="142" x2="182" y2="229" />
+                  <line data-hub-link="karachi" x1="285" y1="142" x2="183" y2="387" />
+                  <line data-hub-link="gilgit" x1="285" y1="142" x2="365" y2="59" />
+                </g>
+
+                <!-- Interactive Major City Service Hub Markers -->
+                <g id="mapHubsGroup">
+                  <!-- Gilgit -->
+                  <g data-map-hub="gilgit" role="button" tabindex="0" aria-label="Gilgit hub — Gilgit-Baltistan and AJK" class="map-hub cursor-pointer focus:outline-none">
+                    <circle cx="365" cy="59" r="12" fill="transparent" />
+                    <circle class="hub-ping" cx="365" cy="59" r="6" fill="none" stroke="#FBBF24" stroke-width="1.5" opacity="0" />
+                    <circle class="hub-ring" cx="365" cy="59" r="6" fill="none" stroke="#F59E0B" stroke-width="1.2" opacity="0.45" pointer-events="none" />
+                    <circle class="hub-dot" cx="365" cy="59" r="3.5" fill="#F8FAFC" stroke="#0C1322" stroke-width="1" />
+                    <text x="374" y="62" fill="#E2E8F0" font-family="'Public Sans', sans-serif" font-size="10" font-weight="600">Gilgit</text>
+                  </g>
+
+                  <!-- Peshawar -->
+                  <g data-map-hub="peshawar" role="button" tabindex="0" aria-label="Peshawar hub — Khyber Pakhtunkhwa" class="map-hub cursor-pointer focus:outline-none">
+                    <circle cx="295" cy="116" r="12" fill="transparent" />
+                    <circle class="hub-ping" cx="295" cy="116" r="6" fill="none" stroke="#FBBF24" stroke-width="1.5" opacity="0" />
+                    <circle class="hub-ring" cx="295" cy="116" r="6" fill="none" stroke="#F59E0B" stroke-width="1.2" opacity="0.45" pointer-events="none" />
+                    <circle class="hub-dot" cx="295" cy="116" r="3.5" fill="#F8FAFC" stroke="#0C1322" stroke-width="1" />
+                    <text x="235" y="114" fill="#E2E8F0" font-family="'Public Sans', sans-serif" font-size="10" font-weight="600">Peshawar</text>
+                  </g>
+
+                  <!-- Islamabad -->
+                  <g data-map-hub="islamabad" role="button" tabindex="0" aria-label="Islamabad hub — Federal Capital" class="map-hub cursor-pointer focus:outline-none">
+                    <circle cx="333" cy="125" r="12" fill="transparent" />
+                    <circle class="hub-ping" cx="333" cy="125" r="6" fill="none" stroke="#FBBF24" stroke-width="1.5" opacity="0" />
+                    <circle class="hub-ring" cx="333" cy="125" r="6" fill="none" stroke="#F59E0B" stroke-width="1.2" opacity="0.45" pointer-events="none" />
+                    <circle class="hub-dot" cx="333" cy="125" r="3.5" fill="#F8FAFC" stroke="#0C1322" stroke-width="1" />
+                    <text x="342" y="128" fill="#E2E8F0" font-family="'Public Sans', sans-serif" font-size="10" font-weight="600">Islamabad</text>
+                  </g>
+
+                  <!-- Lahore -->
+                  <g data-map-hub="lahore" role="button" tabindex="0" aria-label="Lahore hub — Punjab" class="map-hub cursor-pointer focus:outline-none">
+                    <circle cx="366" cy="189" r="12" fill="transparent" />
+                    <circle class="hub-ping" cx="366" cy="189" r="6" fill="none" stroke="#FBBF24" stroke-width="1.5" opacity="0" />
+                    <circle class="hub-ring" cx="366" cy="189" r="6" fill="none" stroke="#F59E0B" stroke-width="1.2" opacity="0.45" pointer-events="none" />
+                    <circle class="hub-dot" cx="366" cy="189" r="3.5" fill="#F8FAFC" stroke="#0C1322" stroke-width="1" />
+                    <text x="375" y="192" fill="#E2E8F0" font-family="'Public Sans', sans-serif" font-size="10" font-weight="600">Lahore</text>
+                  </g>
+
+                  <!-- Multan -->
+                  <g data-map-hub="multan" role="button" tabindex="0" aria-label="Multan hub — South Punjab" class="map-hub cursor-pointer focus:outline-none">
+                    <circle cx="295" cy="230" r="12" fill="transparent" />
+                    <circle class="hub-ping" cx="295" cy="230" r="6" fill="none" stroke="#FBBF24" stroke-width="1.5" opacity="0" />
+                    <circle class="hub-ring" cx="295" cy="230" r="6" fill="none" stroke="#F59E0B" stroke-width="1.2" opacity="0.45" pointer-events="none" />
+                    <circle class="hub-dot" cx="295" cy="230" r="3.5" fill="#F8FAFC" stroke="#0C1322" stroke-width="1" />
+                    <text x="304" y="233" fill="#E2E8F0" font-family="'Public Sans', sans-serif" font-size="10" font-weight="600">Multan</text>
+                  </g>
+
+                  <!-- Quetta -->
+                  <g data-map-hub="quetta" role="button" tabindex="0" aria-label="Quetta hub — Balochistan" class="map-hub cursor-pointer focus:outline-none">
+                    <circle cx="182" cy="229" r="12" fill="transparent" />
+                    <circle class="hub-ping" cx="182" cy="229" r="6" fill="none" stroke="#FBBF24" stroke-width="1.5" opacity="0" />
+                    <circle class="hub-ring" cx="182" cy="229" r="6" fill="none" stroke="#F59E0B" stroke-width="1.2" opacity="0.45" pointer-events="none" />
+                    <circle class="hub-dot" cx="182" cy="229" r="3.5" fill="#F8FAFC" stroke="#0C1322" stroke-width="1" />
+                    <text x="137" y="226" fill="#E2E8F0" font-family="'Public Sans', sans-serif" font-size="10" font-weight="600">Quetta</text>
+                  </g>
+
+                  <!-- Karachi -->
+                  <g data-map-hub="karachi" role="button" tabindex="0" aria-label="Karachi hub — Sindh" class="map-hub cursor-pointer focus:outline-none">
+                    <circle cx="183" cy="387" r="12" fill="transparent" />
+                    <circle class="hub-ping" cx="183" cy="387" r="6" fill="none" stroke="#FBBF24" stroke-width="1.5" opacity="0" />
+                    <circle class="hub-ring" cx="183" cy="387" r="6" fill="none" stroke="#F59E0B" stroke-width="1.2" opacity="0.45" pointer-events="none" />
+                    <circle class="hub-dot" cx="183" cy="387" r="3.5" fill="#F8FAFC" stroke="#0C1322" stroke-width="1" />
+                    <text x="131" y="399" fill="#E2E8F0" font-family="'Public Sans', sans-serif" font-size="10" font-weight="600">Karachi</text>
+                  </g>
+
+                  <!-- Karak Head Office (Distinct Survey Benchmark Diamond) -->
+                  <g data-map-hub="karak" role="button" tabindex="0" aria-label="Karak Head Office — Yaghi Musakan, Karak" class="map-hub cursor-pointer focus:outline-none">
+                    <circle cx="285" cy="142" r="14" fill="transparent" />
+                    <circle class="hub-ping" cx="285" cy="142" r="9.5" fill="none" stroke="#FBBF24" stroke-width="1.6" opacity="0" />
+                    <circle class="hub-ring" cx="285" cy="142" r="9.5" fill="none" stroke="#F59E0B" stroke-width="1.5" pointer-events="none" />
+                    <polygon class="hub-dot" points="285,136 291,142 285,148 279,142" fill="#F59E0B" stroke="#0C1322" stroke-width="1.2" />
+                    <text x="218" y="146" fill="#FCD34D" font-family="'Public Sans', sans-serif" font-size="10.5" font-weight="700">Karak (HQ)</text>
+                  </g>
+                </g>
+
+                <!-- Descriptive SVG Marker Legend -->
+                <g
+                  id="mapLegend"
+                  transform="translate(300, 322)"
+                  role="group"
+                  aria-label="Map marker legend: Karak HQ amber diamond and Service Hub white circles"
+                  pointer-events="none"
+                >
+                  <rect
+                    x="0"
+                    y="0"
+                    width="168"
+                    height="92"
+                    rx="6"
+                    fill="#0C1322"
+                    fill-opacity="0.93"
+                    stroke="#334155"
+                    stroke-width="1"
+                  />
+                  <rect x="0" y="9" width="2.5" height="74" rx="1.25" fill="#F59E0B" opacity="0.85" />
+                  <text
+                    x="11"
+                    y="17.5"
+                    fill="#F59E0B"
+                    font-family="'IBM Plex Mono', monospace"
+                    font-size="7.5"
+                    font-weight="600"
+                    letter-spacing="0.08em"
+                  >MAP LEGEND</text>
+                  <line x1="11" y1="23.5" x2="157" y2="23.5" stroke="#1E293B" stroke-width="0.9" />
+
+                  <!-- Karak HQ Diamond Marker Definition -->
+                  <g data-legend-item="karak-hq">
+                    <circle cx="22" cy="40.5" r="9" fill="none" stroke="#F59E0B" stroke-width="1.4" />
+                    <polygon points="22,34.5 28,40.5 22,46.5 16,40.5" fill="#F59E0B" stroke="#0C1322" stroke-width="1.2" />
+                    <text
+                      x="37"
+                      y="39"
+                      fill="#FCD34D"
+                      font-family="'Public Sans', sans-serif"
+                      font-size="9.5"
+                      font-weight="700"
+                    >Karak HQ</text>
+                    <text
+                      x="37"
+                      y="49"
+                      fill="#94A3B8"
+                      font-family="'Public Sans', sans-serif"
+                      font-size="7.4"
+                      font-weight="500"
+                    >Head Office · Primary Dispatch</text>
+                  </g>
+
+                  <!-- Standard Service Hub Circle Marker Definition -->
+                  <g data-legend-item="service-hub">
+                    <circle cx="22" cy="69.5" r="6" fill="none" stroke="#F59E0B" stroke-width="1.2" opacity="0.45" />
+                    <circle cx="22" cy="69.5" r="3.5" fill="#F8FAFC" stroke="#0C1322" stroke-width="1" />
+                    <text
+                      x="37"
+                      y="68"
+                      fill="#E2E8F0"
+                      font-family="'Public Sans', sans-serif"
+                      font-size="9.5"
+                      font-weight="600"
+                    >Service Hub</text>
+                    <text
+                      x="37"
+                      y="78"
+                      fill="#94A3B8"
+                      font-family="'Public Sans', sans-serif"
+                      font-size="7.4"
+                      font-weight="500"
+                    >Regional Engineering Node</text>
+                  </g>
+                </g>
+
+                <!-- Custom SVG Province Hover Tooltip -->
+                <g
+                  id="mapProvinceTooltip"
+                  transform="translate(0, 0) scale(1)"
+                  opacity="0"
+                  aria-hidden="true"
+                  pointer-events="none"
+                >
+                  <rect
+                    x="0"
+                    y="0"
+                    width="198"
+                    height="86"
+                    rx="6"
+                    fill="#0C1322"
+                    fill-opacity="0.96"
+                    stroke="#F59E0B"
+                    stroke-opacity="0.78"
+                    stroke-width="1.1"
+                  />
+                  <rect x="0" y="9" width="3" height="68" rx="1.5" fill="#F59E0B" />
+                  <text
+                    id="mapTooltipTitle"
+                    x="12"
+                    y="20"
+                    fill="#FCD34D"
+                    font-family="'Plus Jakarta Sans', 'Public Sans', sans-serif"
+                    font-size="11"
+                    font-weight="700"
+                  >Khyber Pakhtunkhwa</text>
+                  <text
+                    id="mapTooltipTag"
+                    x="12"
+                    y="31"
+                    fill="#94A3B8"
+                    font-family="'IBM Plex Mono', monospace"
+                    font-size="7.5"
+                    font-weight="500"
+                  >Head Office · Karak HQ</text>
+                  <line x1="12" y1="37" x2="186" y2="37" stroke="#334155" stroke-width="0.75" />
+                  <rect x="12" y="45" width="3.5" height="3.5" rx="0.75" fill="#F59E0B" />
+                  <text
+                    id="mapTooltipService0"
+                    x="20"
+                    y="49.5"
+                    fill="#E2E8F0"
+                    font-family="'Public Sans', sans-serif"
+                    font-size="8.8"
+                    font-weight="500"
+                  >Architectural &amp; RCC Drafting</text>
+                  <rect x="12" y="58" width="3.5" height="3.5" rx="0.75" fill="#F59E0B" />
+                  <text
+                    id="mapTooltipService1"
+                    x="20"
+                    y="62.5"
+                    fill="#E2E8F0"
+                    font-family="'Public Sans', sans-serif"
+                    font-size="8.8"
+                    font-weight="500"
+                  >Topographic &amp; Road Surveys</text>
+                  <rect x="12" y="71" width="3.5" height="3.5" rx="0.75" fill="#F59E0B" />
+                  <text
+                    id="mapTooltipService2"
+                    x="20"
+                    y="75.5"
+                    fill="#E2E8F0"
+                    font-family="'Public Sans', sans-serif"
+                    font-size="8.8"
+                    font-weight="500"
+                  >24–48 hr Field Supervision</text>
+                </g>
+
+                <!-- Custom SVG Hub Hover Info Card -->
+                <g
+                  id="mapHubTooltip"
+                  transform="translate(0, 0) scale(1)"
+                  opacity="0"
+                  aria-hidden="true"
+                  pointer-events="none"
+                >
+                  <rect
+                    x="0"
+                    y="0"
+                    width="184"
+                    height="58"
+                    rx="6"
+                    fill="#0C1322"
+                    fill-opacity="0.96"
+                    stroke="#F59E0B"
+                    stroke-opacity="0.78"
+                    stroke-width="1.1"
+                  />
+                  <rect x="0" y="8" width="3" height="42" rx="1.5" fill="#F59E0B" />
+                  <text
+                    id="mapHubTooltipCity"
+                    x="12"
+                    y="19"
+                    fill="#FCD34D"
+                    font-family="'Plus Jakarta Sans', 'Public Sans', sans-serif"
+                    font-size="11"
+                    font-weight="700"
+                  >Karak (HQ)</text>
+                  <text
+                    id="mapHubTooltipTag"
+                    x="12"
+                    y="29"
+                    fill="#94A3B8"
+                    font-family="'IBM Plex Mono', monospace"
+                    font-size="7.5"
+                    font-weight="500"
+                  >Head Office · Karak, KPK</text>
+                  <line x1="12" y1="35" x2="172" y2="35" stroke="#334155" stroke-width="0.75" />
+                  <rect x="12" y="42.5" width="3.5" height="3.5" rx="0.75" fill="#F59E0B" />
+                  <text
+                    id="mapHubTooltipFocus"
+                    x="20"
+                    y="47"
+                    fill="#E2E8F0"
+                    font-family="'Public Sans', sans-serif"
+                    font-size="8.5"
+                    font-weight="500"
+                  >Surveys, Drafting &amp; Supervision</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Selected Hub Readout & Direct Inquiry Prefill -->
+            <div class="pt-4 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-x-2 text-xs">
+                  <span id="mapHubLabel" class="font-semibold text-amber-400">Karak (HQ) · Khyber Pakhtunkhwa</span>
+                  <span aria-hidden="true" class="text-slate-600">·</span>
+                  <span id="mapHubCoords" class="font-mono text-slate-400 tabular-nums">33.11°N, 71.09°E</span>
+                </div>
+                <p id="mapHubSummary" class="text-xs text-slate-300 leading-relaxed mt-1">
+                  Head office in Yaghi Musakan, Karak 27200 — direct 24–48 hr onsite surveys, drafting &amp; pour supervision.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="mapPrefillCityBtn"
+                class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-amber-600 text-slate-100 hover:text-white border border-slate-700 hover:border-amber-600 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
+              >
+                Inquire for Karak
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-Width Consultancy Office Desk Strip -->
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-6 sm:p-7 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-3">
+            <div class="text-xs font-medium text-amber-400">Consultancy Office Desk</div>
+            <div class="font-display text-lg font-bold text-white mt-0.5">Muhammad Salih Khattak</div>
+            <div class="text-xs text-slate-400 mt-0.5">Civil Engineering Services</div>
+          </div>
+
+          <div class="lg:col-span-3">
+            <div class="text-xs text-slate-400">Head Office Location</div>
+            <div class="text-sm font-medium text-slate-100 mt-0.5">Yaghi Musakan, Karak 27200</div>
+            <div class="text-xs text-slate-400 mt-0.5">Khyber Pakhtunkhwa, Pakistan</div>
+          </div>
+
+          <div class="lg:col-span-3">
+            <div class="text-xs text-slate-400">Operating Hours &amp; Direct Line</div>
+            <div class="font-mono text-sm font-semibold text-white tabular-nums mt-0.5">
+              <a href="tel:+923409301260" class="hover:text-amber-400 transition-colors">0340 9301260</a>
+            </div>
+            <div class="font-mono text-xs text-slate-400 tabular-nums mt-0.5">Sun–Sat · 09:00 AM – 05:00 PM PKT</div>
+          </div>
+
+          <div class="lg:col-span-3 flex flex-wrap lg:justify-end gap-2.5">
+            <a
+              href="https://wa.me/923409301260?text=Assalam-o-Alaikum%20Muhammad%20Salih%20Khattak%2C%20I%20would%20like%20to%20discuss%20a%20civil%20engineering%20project."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+            >
+              Message on WhatsApp
+            </a>
+            <a
+              href="tel:+923409301260"
+              class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+            >
+              Call Desk
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Project Consultation & Validated Quote Desk -->
+    <section id="quote-form" class="py-16 sm:py-20 bg-paper">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <div class="text-sm font-semibold text-amber-800">Consultation Desk</div>
+          <h2 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-ink tracking-tight mt-1.5 text-balance">
+            Request a Formal Quote or Site Consultation
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-3 leading-relaxed">
+            Provide your project parameters below to prepare a structured consultation brief. You can copy the formatted summary or send it directly to Muhammad Salih Khattak on WhatsApp.
+          </p>
+        </div>
+
+        <div id="scopeLoadedNotice" class="hidden mb-6 rounded-lg bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-950">
+          Scope details from the estimator have been loaded into the form below. Enter your name and contact number to finalize your brief.
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Validated Inquiry Form -->
+          <form id="inquiryForm" novalidate class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="clientName" class="block text-xs sm:text-sm font-semibold text-ink mb-1.5">
+                  Full Name <span class="text-amber-700" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="clientName"
+                  name="clientName"
+                  type="text"
+                  required
+                  autocomplete="name"
+                  placeholder="e.g., Tariq Mehmood"
+                  aria-describedby="clientNameError"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-paper border border-slate-300 focus:bg-white focus:border-amber-700 focus:ring-2 focus:ring-amber-700/15 outline-none text-sm text-ink transition-colors"
+                />
+                <p id="clientNameError" role="alert" class="hidden mt-1.5 text-xs font-medium text-red-700"></p>
+              </div>
+
+              <div>
+                <label for="clientPhone" class="block text-xs sm:text-sm font-semibold text-ink mb-1.5">
+                  Phone / WhatsApp Number <span class="text-amber-700" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="clientPhone"
+                  name="clientPhone"
+                  type="tel"
+                  required
+                  autocomplete="tel"
+                  placeholder="e.g., 0340 9301260"
+                  aria-describedby="clientPhoneError"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-paper border border-slate-300 focus:bg-white focus:border-amber-700 focus:ring-2 focus:ring-amber-700/15 outline-none text-sm font-mono tabular-nums text-ink transition-colors"
+                />
+                <p id="clientPhoneError" role="alert" class="hidden mt-1.5 text-xs font-medium text-red-700"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="serviceSelect" class="block text-xs sm:text-sm font-semibold text-ink mb-1.5">
+                  Primary Engineering Service
+                </label>
+                <select
+                  id="serviceSelect"
+                  name="serviceSelect"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-paper border border-slate-300 focus:bg-white focus:border-amber-700 focus:ring-2 focus:ring-amber-700/15 outline-none text-sm text-ink transition-colors"
+                >
+                  <option value="Architectural Drawings">Architectural Drawings</option>
+                  <option value="Structural Drawings">Structural Drawings</option>
+                  <option value="3D Visualization & 3D Drawings">3D Visualization &amp; 3D Drawings</option>
+                  <option value="Topographic Surveying">Topographic Surveying</option>
+                  <option value="Quantity Estimation & BOQ Preparation">Quantity Estimation &amp; BOQ Preparation</option>
+                  <option value="Bar Bending Schedules (BBS)">Bar Bending Schedules (BBS)</option>
+                  <option value="Rate Analysis & IPC Billing">Rate Analysis &amp; IPC Billing</option>
+                  <option value="Site Inspection & Construction Supervision">Site Inspection &amp; Construction Supervision</option>
+                  <option value="Complete Package (Drawings + BOQ/BBS + Supervision)">Complete Package (Drawings + BOQ/BBS + Supervision)</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="projectLocation" class="block text-xs sm:text-sm font-semibold text-ink mb-1.5">
+                  Project City / Site Location <span class="text-amber-700" aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="projectLocation"
+                  name="projectLocation"
+                  type="text"
+                  required
+                  value="Pakistan"
+                  placeholder="e.g., Islamabad, Lahore, Karachi, Peshawar, Karak, Quetta"
+                  aria-describedby="projectLocationError"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-paper border border-slate-300 focus:bg-white focus:border-amber-700 focus:ring-2 focus:ring-amber-700/15 outline-none text-sm text-ink transition-colors"
+                />
+                <p id="projectLocationError" role="alert" class="hidden mt-1.5 text-xs font-medium text-red-700"></p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="projectCategory" class="block text-xs sm:text-sm font-semibold text-ink mb-1.5">
+                  Project Category
+                </label>
+                <select
+                  id="projectCategory"
+                  name="projectCategory"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-paper border border-slate-300 focus:bg-white focus:border-amber-700 focus:ring-2 focus:ring-amber-700/15 outline-none text-sm text-ink transition-colors"
+                >
+                  <option value="Residential House">Residential House</option>
+                  <option value="Commercial / Office">Commercial / Office</option>
+                  <option value="Road / Infrastructure">Road / Infrastructure</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="projectAreaNote" class="block text-xs sm:text-sm font-semibold text-ink mb-1.5">
+                  Approx. Area or Road Length
+                </label>
+                <input
+                  id="projectAreaNote"
+                  name="projectAreaNote"
+                  type="text"
+                  value="10 Marla (2,250 sq.ft.)"
+                  placeholder="e.g., 10 Marla / 2,250 sq.ft. or 1.5 km road"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-paper border border-slate-300 focus:bg-white focus:border-amber-700 focus:ring-2 focus:ring-amber-700/15 outline-none text-sm text-ink transition-colors"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="projectNotes" class="block text-xs sm:text-sm font-semibold text-ink mb-1.5">
+                Technical Requirements &amp; Site Notes
+              </label>
+              <textarea
+                id="projectNotes"
+                name="projectNotes"
+                rows="3"
+                placeholder="Share number of floors, plot dimensions, existing drawings, survey needs, or preferred site visit date..."
+                class="w-full px-3.5 py-2.5 rounded-lg bg-paper border border-slate-300 focus:bg-white focus:border-amber-700 focus:ring-2 focus:ring-amber-700/15 outline-none text-sm text-ink transition-colors"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button
+                type="submit"
+                class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg bg-ink hover:bg-slate-800 text-white font-semibold text-sm transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+              >
+                <span>Prepare Consultation Brief</span>
+              </button>
+
+              <a
+                id="directWhatsAppSubmitLink"
+                href="https://wa.me/923409301260"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-lg bg-amber-700 hover:bg-amber-800 text-white font-semibold text-sm transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
+              >
+                <span>Open in WhatsApp</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          </form>
+
+          <!-- Formatted Brief Preview Panel -->
+          <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-6 sm:p-8 space-y-5">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <div class="text-xs font-semibold text-amber-800">Formatted Brief Preview</div>
+                <h3 class="font-display text-lg font-bold text-ink mt-0.5">Ready-to-Send Summary</h3>
+              </div>
+              <button
+                type="button"
+                id="copySummaryBtn"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-paper hover:bg-slate-200/70 text-ink border border-slate-200 text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+              >
+                <span id="copyBtnLabel">Copy Brief</span>
+              </button>
+            </div>
+
+            <pre
+              id="summaryPreviewBox"
+              class="w-full rounded-lg bg-ink text-slate-100 p-4 text-xs sm:text-[13px] font-mono whitespace-pre-wrap leading-relaxed border border-slate-800 overflow-x-auto"
+            ></pre>
+
+            <div id="statusFeedback" role="status" aria-live="polite" class="hidden rounded-lg bg-emerald-50 border border-emerald-200 px-4 py-3 text-xs sm:text-sm font-medium text-emerald-950">
+              <span class="font-semibold">Confirmed:</span> <span id="statusFeedbackText">Consultation brief is ready.</span>
+            </div>
+
+            <div class="pt-2 border-t border-slate-200 text-xs text-slate-500 leading-relaxed">
+              Directed to <strong class="text-ink font-semibold">Muhammad Salih Khattak</strong> · Civil Engineering Services · <span class="font-mono text-ink tabular-nums">0340 9301260</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quiet Executive Footer -->
+  <footer class="bg-ink text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-slate-800">
+        <div class="md:col-span-5 space-y-2.5">
+          <div class="font-display text-base font-bold text-white">Civil Engineering Services</div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-md">
+            Led by Muhammad Salih Khattak. Providing architectural and structural drafting, 3D visualization, topographic surveying, BOQ estimation, bar bending schedules, rate analysis, IPC billing, and construction supervision all over Pakistan.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 text-xs sm:text-sm">
+          <div class="font-semibold text-white">Head Office &amp; Nationwide Coverage</div>
+          <p class="text-slate-300">Yaghi Musakan, Karak 27200, Khyber Pakhtunkhwa, Pakistan</p>
+          <p class="text-slate-400">Serving Clients All Over Pakistan (KPK, Punjab, Islamabad, Sindh, Balochistan, AJK &amp; GB)</p>
+          <p class="text-slate-400 font-mono tabular-nums">Sunday – Saturday · 09:00 AM – 05:00 PM PKT</p>
+        </div>
+
+        <div class="md:col-span-3 space-y-2 text-xs sm:text-sm">
+          <div class="font-semibold text-white">Direct Contact</div>
+          <p>
+            <a href="tel:+923409301260" class="font-mono font-semibold text-white hover:text-amber-400 tabular-nums transition-colors">
+              0340 9301260
+            </a>
+          </p>
+          <p>
+            <a
+              href="https://wa.me/923409301260"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-amber-400 hover:text-amber-300 font-medium transition-colors"
+            >
+              WhatsApp Consultation Desk
+            </a>
+          </p>
+          <div class="pt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400">
+            <a href="#services" class="hover:text-white transition-colors">Services</a>
+            <a href="#deliverables" class="hover:text-white transition-colors">Deliverables</a>
+            <a href="#projects" class="hover:text-white transition-colors">Projects</a>
+            <a href="#estimator" class="hover:text-white transition-colors">Estimator</a>
+            <a href="#quote-form" class="hover:text-white transition-colors">Quote</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <p>&copy; <span id="yearSpan">2026</span> Civil Engineering Services (Muhammad Salih Khattak). All rights reserved.</p>
+        <p>Yaghi Musakan, Karak 27200, KPK, Pakistan</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Docked Engineering Desk Assistant Launcher -->
+  <button
+    id="chatLauncherBtn"
+    type="button"
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls="engineeringChatDrawer"
+    class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 px-4 py-3 rounded-lg bg-ink hover:bg-slate-800 text-white border border-slate-700 shadow-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600 cursor-pointer"
+  >
+    <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h8M8 14h5m-9 6l1.8-3.6A8.5 8.5 0 1120.5 12a8.5 8.5 0 01-8.5 8.5c-1.45 0-2.82-.36-4.02-1L4 20z" />
+    </svg>
+    <span class="text-xs sm:text-sm font-semibold tracking-tight whitespace-nowrap">Engineering Desk</span>
+  </button>
+
+  <!-- Multi-Turn Engineering Consultation Assistant Drawer -->
+  <aside
+    id="engineeringChatDrawer"
+    role="dialog"
+    aria-label="Engineering Desk Consultation Assistant"
+    aria-modal="false"
+    class="hidden fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-[420px] h-[540px] sm:h-[600px] max-h-[calc(100dvh-5.5rem)] bg-paper border border-slate-300 rounded-xl shadow-2xl flex flex-col overflow-hidden"
+  >
+    <!-- Drawer Header -->
+    <div class="bg-ink text-white px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-3 shrink-0">
+      <div class="min-w-0">
+        <div class="font-display text-sm font-bold text-white tracking-tight">
+          Engineering Desk Assistant
+        </div>
+        <div class="text-[11px] text-slate-400">
+          Muhammad Salih Khattak · All Over Pakistan
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <button
+          id="chatResetBtn"
+          type="button"
+          title="Start a new conversation"
+          aria-label="Start a new conversation"
+          class="p-1.5 rounded-md text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h5M20 20v-5h-5M5.6 18.4A8 8 0 0019.6 14M18.4 5.6A8 8 0 004.4 10" />
+          </svg>
+        </button>
+
+        <button
+          id="chatCloseBtn"
+          type="button"
+          title="Close Engineering Desk"
+          aria-label="Close Engineering Desk"
+          class="p-1.5 rounded-md text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Consultation Mode Sub-Bar -->
+    <div class="bg-slate-900 text-slate-300 px-4 py-2 border-b border-slate-800 flex items-center justify-between gap-2 shrink-0">
+      <span class="text-[11px] font-mono text-slate-400">Response Depth</span>
+      <div class="inline-flex items-center p-0.5 rounded-md bg-slate-800 border border-slate-700" role="group" aria-label="Consultation response mode">
+        <button
+          type="button"
+          data-chat-mode="desk"
+          aria-pressed="true"
+          class="chat-mode-btn px-2.5 py-0.5 rounded text-[11px] font-semibold bg-amber-600 text-white transition-colors cursor-pointer"
+        >
+          Standard
+        </button>
+        <button
+          type="button"
+          data-chat-mode="quick"
+          aria-pressed="false"
+          class="chat-mode-btn px-2.5 py-0.5 rounded text-[11px] font-medium text-slate-300 hover:text-white transition-colors cursor-pointer"
+        >
+          Quick
+        </button>
+      </div>
+    </div>
+
+    <!-- Scrollable Multi-Turn Message Thread -->
+    <div
+      id="chatMessages"
+      aria-live="polite"
+      class="chat-scroll flex-1 overflow-y-auto px-4 py-4 space-y-3.5 bg-paper"
+    ></div>
+
+    <!-- Quick Starter Questions (Hidden once conversation begins) -->
+    <div id="chatQuickPrompts" class="px-4 pb-3 pt-2 bg-paper border-t border-slate-200/70 space-y-1.5 shrink-0">
+      <div class="text-[11px] font-semibold text-slate-500">Common Technical Questions</div>
+      <div id="chatQuickPromptList" class="flex flex-col gap-1.5"></div>
+    </div>
+
+    <!-- Context Handoff Bar to Formal Quote Form -->
+    <div id="chatTransferBar" class="hidden px-4 py-2 bg-slate-100 border-t border-slate-200 flex items-center justify-between gap-2 shrink-0">
+      <span class="text-[11px] text-slate-600 truncate">Ready for a formal estimate?</span>
+      <button
+        id="chatTransferToQuoteBtn"
+        type="button"
+        class="text-[11px] font-semibold text-amber-800 hover:text-amber-900 whitespace-nowrap shrink-0 cursor-pointer"
+      >
+        Transfer to Quote Form &rarr;
+      </button>
+    </div>
+
+    <!-- Message Composer -->
+    <form id="chatForm" class="p-3 bg-white border-t border-slate-200 shrink-0" novalidate>
+      <div class="flex items-end gap-2">
+        <label for="chatInput" class="sr-only">Ask a civil engineering question</label>
+        <textarea
+          id="chatInput"
+          rows="1"
+          maxlength="2500"
+          placeholder="Ask about drawings, BOQ, BBS, or site visits..."
+          class="flex-1 resize-none min-h-[38px] max-h-28 px-3 py-2 rounded-lg bg-paper border border-slate-300 focus:bg-white focus:border-amber-700 focus:ring-2 focus:ring-amber-700/15 outline-none text-sm text-ink placeholder:text-slate-400 leading-snug"
+        ></textarea>
+        <button
+          id="chatSendBtn"
+          type="submit"
+          class="inline-flex items-center justify-center px-3.5 py-2.5 rounded-lg bg-amber-700 hover:bg-amber-800 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          Send
+        </button>
+      </div>
+      <div class="mt-2 flex items-center justify-between text-[11px] text-slate-500">
+        <span>Preliminary guidance · Enter to send</span>
+        <a href="tel:+923409301260" class="font-mono font-medium text-ink hover:text-amber-800 tabular-nums">0340 9301260</a>
+      </div>
+    </form>
+  </aside>
+
+  <!-- Interactive Full-Screen Project Gallery Lightbox -->
+  <div
+    id="projectLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+    aria-hidden="true"
+    class="hidden fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-sm flex flex-col"
+  >
+    <!-- Top Lightbox Toolbar -->
+    <div class="px-4 sm:px-6 py-3.5 border-b border-slate-800/90 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm min-w-0">
+        <span id="lightboxCounter" class="font-mono font-semibold text-amber-400 tabular-nums whitespace-nowrap">1 / 6</span>
+        <span aria-hidden="true" class="text-slate-600">·</span>
+        <span id="lightboxCategory" class="text-slate-200 font-medium truncate">Residential</span>
+        <span aria-hidden="true" class="text-slate-600 hidden sm:inline">·</span>
+        <span id="lightboxLocationTop" class="text-slate-400 hidden sm:inline truncate">Sector F-11, Islamabad</span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="lightboxZoomBtn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Zoom project photograph"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 8v6M8 11h6m5 0a8 8 0 11-16 0 8 8 0 0116 0z" />
+          </svg>
+          <span id="lightboxZoomLabel">Zoom 1.5x</span>
+        </button>
+
+        <button
+          id="lightboxCloseBtn"
+          type="button"
+          aria-label="Close full-screen project viewer"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900 hover:bg-amber-600 border border-slate-700 hover:border-amber-500 text-xs font-semibold text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+        >
+          <span>Close</span>
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Full-Screen Photo Stage & Side/Bottom Dossier -->
+    <div id="lightboxBackdrop" class="flex-1 min-h-0 flex flex-col lg:flex-row overflow-y-auto lg:overflow-hidden">
+      <!-- Image Viewport -->
+      <div class="relative flex-1 min-h-[230px] sm:min-h-[340px] lg:min-h-0 flex items-center justify-center p-3 sm:p-8 select-none overflow-hidden">
+        <button
+          id="lightboxPrevBtn"
+          type="button"
+          aria-label="Previous completed project"
+          class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center w-11 h-11 rounded-lg bg-slate-900/90 hover:bg-amber-600 text-white border border-slate-700 hover:border-amber-500 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <div id="lightboxMediaFrame" class="relative w-full h-full max-w-5xl flex items-center justify-center overflow-hidden rounded-xl bg-slate-900 border border-slate-800">
+          <img
+            id="lightboxImage"
+            src=""
+            alt=""
+            referrerPolicy="no-referrer"
+            class="max-w-full max-h-[36vh] sm:max-h-[52vh] lg:max-h-[76vh] w-auto h-auto object-contain transition-transform duration-200 ease-out cursor-zoom-in"
+          />
+          <div id="lightboxImgFallback" class="hidden absolute inset-0 bg-slate-900 blueprint-subtle flex-col items-center justify-center p-8 text-center text-slate-200">
+            <div id="lightboxFallbackTitle" class="font-display text-lg font-bold text-white">Completed Civil Engineering Project</div>
+            <div class="text-xs text-slate-400 mt-1">High-resolution engineering documentation photograph</div>
+          </div>
+        </div>
+
+        <button
+          id="lightboxNextBtn"
+          type="button"
+          aria-label="Next completed project"
+          class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-10 inline-flex items-center justify-center w-11 h-11 rounded-lg bg-slate-900/90 hover:bg-amber-600 text-white border border-slate-700 hover:border-amber-500 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-500"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Technical Dossier Panel -->
+      <aside class="w-full lg:w-[370px] xl:w-[400px] shrink-0 bg-ink border-t lg:border-t-0 lg:border-l border-slate-800 p-4 sm:p-6 flex flex-col justify-between gap-4 lg:gap-5 lg:overflow-y-auto">
+        <div class="space-y-3 sm:space-y-4">
+          <div>
+            <div id="lightboxMetaLine" class="text-xs font-mono text-amber-400 tabular-nums">
+              Residential · 2025 · 4,500 sq.ft.
+            </div>
+            <h3 id="lightboxTitle" class="font-display text-lg sm:text-2xl font-bold text-white tracking-tight mt-1 text-balance">
+              1-Kanal Contemporary RCC Residence
+            </h3>
+            <div id="lightboxLocation" class="text-xs sm:text-sm text-slate-400 mt-0.5">
+              Sector F-11, Islamabad
+            </div>
+          </div>
+
+          <p id="lightboxSummary" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Full architectural floor plans, seismic-compliant RCC structural framing, and complete BOQ &amp; BBS.
+          </p>
+
+          <div class="pt-3 border-t border-slate-800">
+            <div class="text-xs font-semibold text-slate-400 mb-2">Delivered Engineering Scope</div>
+            <ul id="lightboxDeliverables" class="space-y-1.5 text-xs sm:text-sm text-slate-200"></ul>
+          </div>
+        </div>
+
+        <div class="space-y-3.5 pt-3 border-t border-slate-800">
+          <!-- Thumbnail Filmstrip inside Lightbox -->
+          <div>
+            <div class="text-[11px] font-mono text-slate-400 mb-2">Switch Project in View</div>
+            <div id="lightboxThumbnails" class="grid grid-cols-6 lg:grid-cols-3 gap-2"></div>
+          </div>
+
+          <button
+            id="lightboxInquireBtn"
+            type="button"
+            class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+          >
+            <span>Request Similar Project Quote</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js?v=20261203"></script>
+</body>
+</html>

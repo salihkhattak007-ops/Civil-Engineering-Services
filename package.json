@@ -1,0 +1,16 @@
+{
+  "name": "civil-engineering-services",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node --check server.mjs && node --check js/engineeringLogic.js && node --check js/chatLogic.js && node --check js/app.js",
+    "lint": "node --check server.mjs && node --check js/engineeringLogic.js && node --check js/chatLogic.js && node --check js/app.js",
+    "test": "npx --yes tsx --test js/engineeringLogic.test.ts js/chatLogic.test.ts"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1"
+  }
+}

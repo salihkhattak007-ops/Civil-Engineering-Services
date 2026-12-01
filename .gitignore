@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Environment secrets (keep .env.example committed)
+.env
+.env.*
+!.env.example
+
+# Build & runtime logs
+dist/
+*.log
+npm-debug.log*
+
+# Playwright & test artifacts
+.playwright-cli/
+playwright-report/
+test-results/
+
+# OS files
+.DS_Store
+Thumbs.db
