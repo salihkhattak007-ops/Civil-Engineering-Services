@@ -915,7 +915,7 @@ export const COMPLETED_PROJECTS_GALLERY = [
     metric: '4,500 sq.ft. · 20 Marla',
     quoteCategory: 'Residential House',
     quoteService: 'Complete Package (Drawings + BOQ/BBS + Supervision)',
-    image: '/src/assets/images/project_residential_islamabad_1796122079071.jpg',
+    image: './src/assets/images/project_residential_islamabad_1796122079071.jpg',
     alt: 'Completed modern 1-kanal two-story reinforced concrete residence in Sector F-11 Islamabad with cantilevered white stucco and sandstone facade',
     summary:
       'Full architectural floor plans, seismic-compliant RCC structural framing, photorealistic 3D elevation modeling, grey-structure BOQ, and Grade 60 steel bar bending schedules for a cantilevered Margalla-facing villa.',
@@ -943,7 +943,7 @@ export const COMPLETED_PROJECTS_GALLERY = [
     metric: '2,723 sq.ft. · Revenue Marla',
     quoteCategory: 'Residential House',
     quoteService: 'Site Inspection & Construction Supervision',
-    image: '/src/assets/images/project_residential_karak_1796122080366.jpg',
+    image: './src/assets/images/project_residential_karak_1796122080366.jpg',
     alt: 'Completed two-story limestone and travertine family villa in Karak Khyber Pakhtunkhwa with covered verandah and paved courtyard',
     summary:
       'End-to-end plot boundary survey, architectural layout optimized for local climate, reinforced concrete framing, and milestone-by-milestone site supervision from foundation excavation through roof slab pouring.',
@@ -971,7 +971,7 @@ export const COMPLETED_PROJECTS_GALLERY = [
     metric: '14,200 sq.ft. · G+4 Levels',
     quoteCategory: 'Commercial / Office',
     quoteService: 'Bar Bending Schedules (BBS)',
-    image: '/src/assets/images/project_commercial_peshawar_1796122081891.jpg',
+    image: './src/assets/images/project_commercial_peshawar_1796122081891.jpg',
     alt: 'Completed five-story commercial and office plaza in Peshawar with reinforced concrete frame, stone cladding, and ground-floor retail arcade',
     summary:
       'Multi-story reinforced concrete frame detailing, basement retaining wall reinforcement, optimized steel bar bending schedules, market rate analysis, and running contractor IPC certification across five levels.',
@@ -999,7 +999,7 @@ export const COMPLETED_PROJECTS_GALLERY = [
     metric: '9,800 sq.ft. · Triple-Height Bay',
     quoteCategory: 'Commercial / Office',
     quoteService: '3D Visualization & 3D Drawings',
-    image: '/src/assets/images/project_commercial_lahore_1796122082953.jpg',
+    image: './src/assets/images/project_commercial_lahore_1796122082953.jpg',
     alt: 'Completed contemporary three-story corporate showroom in Gulberg Lahore with exposed concrete fins, brick accents, and double-height glazing',
     summary:
       'Architectural 3D facade visualization, double-height long-span beam structural drawings, complete interior and exterior BOQ takeoffs, and scheduled milestone steel verification prior to slab pours.',
@@ -1027,7 +1027,7 @@ export const COMPLETED_PROJECTS_GALLERY = [
     metric: '4.2 km Asphalt · 3 RCC Culverts',
     quoteCategory: 'Road / Infrastructure',
     quoteService: 'Topographic Surveying',
-    image: '/src/assets/images/project_road_kpk_1796122084956.jpg',
+    image: './src/assets/images/project_road_kpk_1796122084956.jpg',
     alt: 'Completed two-lane asphalt mountain link road in Khyber Pakhtunkhwa with reinforced concrete retaining wall and box culvert drainage channel',
     summary:
       'Total station corridor topographic survey, horizontal and vertical alignment profiles, cross-section earthwork cut-and-fill volume computations, RCC retaining wall & culvert BBS, and NHA-aligned IPC billing.',
@@ -1055,7 +1055,7 @@ export const COMPLETED_PROJECTS_GALLERY = [
     metric: '18,500 sq.ft. · Heavy Apron',
     quoteCategory: 'Commercial / Office',
     quoteService: 'Structural Drawings',
-    image: '/src/assets/images/project_industrial_hattar_1796122084718.jpg',
+    image: './src/assets/images/project_industrial_hattar_1796122084718.jpg',
     alt: 'Completed modern industrial warehouse and logistics facility in Hattar Pakistan with heavy reinforced concrete columns, steel portal roof, and concrete truck apron',
     summary:
       'Deep isolated footing design, heavy-duty RCC perimeter columns and dock plinths, industrial slab-on-grade joint detailing, complete civil BOQ, and full-cycle construction quality inspection.',

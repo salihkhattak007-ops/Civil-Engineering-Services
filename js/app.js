@@ -31,7 +31,7 @@ import {
   buildProjectSummaryPdfBytes,
   CLIENT_FEEDBACK_QUOTES,
   getFeedbackCarouselState,
-} from './engineeringLogic.js?v=20261208';
+} from './engineeringLogic.js?v=20261217';
 import {
   QUICK_CHAT_PROMPTS,
   buildQuoteNotesFromChat,
@@ -1642,7 +1642,10 @@ function initApp() {
       const contentType = response.headers.get('content-type') || '';
 
       if (!response.ok) {
-        let errorMessage = 'Unable to reach the Engineering Desk Assistant right now.';
+        let errorMessage =
+          response.status === 404 || response.status === 405
+            ? 'Live AI chat is unavailable on static hosting. Message Muhammad Salih Khattak directly on WhatsApp (0340 9301260) or use the Quote Form below.'
+            : 'Unable to reach the Engineering Desk Assistant right now.';
         if (contentType.includes('application/json')) {
           const errData = await response.json().catch(() => null);
           if (errData && errData.error) errorMessage = errData.error;

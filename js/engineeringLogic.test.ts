@@ -338,7 +338,7 @@ test('completed project gallery filters by project type and computes accurate ca
   assert.equal(PROJECT_GALLERY_CATEGORIES.length, 5);
   assert.equal(COMPLETED_PROJECTS_GALLERY.length, 6);
   for (const project of COMPLETED_PROJECTS_GALLERY) {
-    assert.ok(project.image.startsWith('/src/assets/images/'));
+    assert.ok(project.image.startsWith('./src/assets/images/'));
     assert.ok(project.deliverables.length >= 3);
     assert.match(project.estimatedCompletionTime, /^\d+\s+Months?$/);
   }
