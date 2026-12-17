@@ -37,6 +37,10 @@ import {
   buildProjectSummaryPdfBytes,
   CLIENT_FEEDBACK_QUOTES,
   getFeedbackCarouselState,
+  GALLERY_MATERIAL_GRADES,
+  formatPkrCurrency,
+  formatPkrShort,
+  calculateGalleryConstructionCost,
 } from './engineeringLogic.js';
 
 test('convertArea converts standard 225 sq.ft. Marla accurately', () => {
@@ -524,6 +528,45 @@ test('buildProjectSummaryPdfBytes generates valid PDF 1.4 documents with technic
 
   assert.equal(buildProjectSummaryPdfBytes('missing-project-id'), null);
 });
+
+test('calculateGalleryConstructionCost computes accurate PKR totals and stage breakdowns across material grades', () => {
+  assert.equal(GALLERY_MATERIAL_GRADES.length, 3);
+
+  const aClass = calculateGalleryConstructionCost({
+    squareFeet: 2250,
+    materialGrade: 'a_class',
+  });
+  assert.equal(aClass.valid, true);
+  assert.equal(aClass.squareFeet, 2250);
+  assert.equal(aClass.ratePerSqft, 6200);
+  assert.equal(aClass.totalCostPkr, 13950000);
+  assert.equal(aClass.formattedTotal, 'PKR 13,950,000');
+  assert.equal(aClass.formattedShort, '1.40 Crore');
+  assert.equal(
+    aClass.breakdown.structurePkr + aClass.breakdown.finishingPkr + aClass.breakdown.mepPkr,
+    aClass.totalCostPkr
+  );
+
+  const standard = calculateGalleryConstructionCost({
+    squareFeet: 1500,
+    materialGrade: 'standard',
+  });
+  assert.equal(standard.totalCostPkr, 7200000);
+  assert.equal(standard.formattedShort, '72.0 Lakh');
+
+  const premium = calculateGalleryConstructionCost({
+    squareFeet: 4500,
+    materialGrade: 'premium',
+  });
+  assert.equal(premium.totalCostPkr, 35550000);
+  assert.equal(formatPkrCurrency(premium.totalCostPkr), 'PKR 35,550,000');
+  assert.equal(formatPkrShort(premium.totalCostPkr), '3.56 Crore');
+
+  const invalid = calculateGalleryConstructionCost({ squareFeet: 0, materialGrade: 'a_class' });
+  assert.equal(invalid.valid, false);
+  assert.equal(invalid.totalCostPkr, 0);
+});
+
 
 
 

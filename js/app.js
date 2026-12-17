@@ -31,7 +31,9 @@ import {
   buildProjectSummaryPdfBytes,
   CLIENT_FEEDBACK_QUOTES,
   getFeedbackCarouselState,
-} from './engineeringLogic.js?v=20261217';
+  formatPkrCurrency,
+  calculateGalleryConstructionCost,
+} from './engineeringLogic.js?v=20261218';
 import {
   QUICK_CHAT_PROMPTS,
   buildQuoteNotesFromChat,
@@ -2375,6 +2377,167 @@ function initApp() {
     }
   });
 
+  // 9B. Project Gallery Construction Cost Estimator Calculator
+  const galleryCostSqftInput = document.getElementById('galleryCostSqftInput');
+  const galleryCostSqftSlider = document.getElementById('galleryCostSqftSlider');
+  const galleryCostPresetBtns = document.querySelectorAll('[data-cost-sqft-preset]');
+  const galleryCostGradeBtns = document.querySelectorAll('[data-material-grade]');
+  const galleryCostInputError = document.getElementById('galleryCostInputError');
+  const galleryCostGradeNote = document.getElementById('galleryCostGradeNote');
+  const galleryCostTotalDisplay = document.getElementById('galleryCostTotalDisplay');
+  const galleryCostReadableDisplay = document.getElementById('galleryCostReadableDisplay');
+  const galleryCostRateDisplay = document.getElementById('galleryCostRateDisplay');
+  const galleryCostStructureVal = document.getElementById('galleryCostStructureVal');
+  const galleryCostFinishVal = document.getElementById('galleryCostFinishVal');
+  const galleryCostMepVal = document.getElementById('galleryCostMepVal');
+  const galleryCostApplyQuoteBtn = document.getElementById('galleryCostApplyQuoteBtn');
+
+  const galleryCostState = {
+    squareFeet: 2250,
+    materialGrade: 'a_class',
+  };
+
+  function syncGalleryCostGradeButtons() {
+    galleryCostGradeBtns.forEach((btn) => {
+      const gradeId = btn.getAttribute('data-material-grade');
+      const active = gradeId === galleryCostState.materialGrade;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      btn.className = active
+        ? 'gallery-grade-btn text-left p-3.5 rounded-lg border border-amber-500 bg-slate-800/90 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-400'
+        : 'gallery-grade-btn text-left p-3.5 rounded-lg border border-slate-800 hover:border-slate-600 bg-slate-950/80 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-400';
+      const rateSpan = btn.querySelector('.font-mono');
+      if (rateSpan) {
+        rateSpan.className = active
+          ? 'font-mono text-[11px] text-amber-400 tabular-nums whitespace-nowrap'
+          : 'font-mono text-[11px] text-slate-400 tabular-nums whitespace-nowrap';
+      }
+    });
+  }
+
+  function renderGalleryCostEstimator() {
+    const result = calculateGalleryConstructionCost({
+      squareFeet: galleryCostState.squareFeet,
+      materialGrade: galleryCostState.materialGrade,
+    });
+
+    if (galleryCostGradeNote) {
+      galleryCostGradeNote.textContent = result.grade.summary;
+    }
+    if (galleryCostRateDisplay) {
+      galleryCostRateDisplay.textContent = formatPkrCurrency(result.ratePerSqft);
+    }
+
+    if (!result.valid) {
+      if (galleryCostInputError) {
+        galleryCostInputError.textContent = result.error;
+        galleryCostInputError.classList.remove('hidden');
+      }
+      if (galleryCostTotalDisplay) galleryCostTotalDisplay.textContent = 'PKR 0';
+      if (galleryCostReadableDisplay) galleryCostReadableDisplay.textContent = 'Enter area >= 100 sq.ft.';
+      if (galleryCostStructureVal) galleryCostStructureVal.textContent = 'PKR 0';
+      if (galleryCostFinishVal) galleryCostFinishVal.textContent = 'PKR 0';
+      if (galleryCostMepVal) galleryCostMepVal.textContent = 'PKR 0';
+      return result;
+    }
+
+    if (galleryCostInputError) {
+      galleryCostInputError.textContent = '';
+      galleryCostInputError.classList.add('hidden');
+    }
+    if (galleryCostTotalDisplay) {
+      galleryCostTotalDisplay.textContent = result.formattedTotal;
+    }
+    if (galleryCostReadableDisplay) {
+      galleryCostReadableDisplay.textContent = `${result.formattedShort} · ${formatNumber(result.squareFeet, 0)} sq.ft.`;
+    }
+    if (galleryCostStructureVal) {
+      galleryCostStructureVal.textContent = formatPkrCurrency(result.breakdown.structurePkr);
+    }
+    if (galleryCostFinishVal) {
+      galleryCostFinishVal.textContent = formatPkrCurrency(result.breakdown.finishingPkr);
+    }
+    if (galleryCostMepVal) {
+      galleryCostMepVal.textContent = formatPkrCurrency(result.breakdown.mepPkr);
+    }
+
+    return result;
+  }
+
+  if (galleryCostSqftInput) {
+    galleryCostSqftInput.addEventListener('input', () => {
+      const raw = galleryCostSqftInput.value.trim();
+      const parsed = raw === '' ? 0 : Number(raw);
+      galleryCostState.squareFeet = parsed;
+      if (galleryCostSqftSlider && Number.isFinite(parsed) && parsed > 0) {
+        galleryCostSqftSlider.value = String(Math.min(20000, Math.max(500, parsed)));
+      }
+      renderGalleryCostEstimator();
+    });
+  }
+
+  if (galleryCostSqftSlider) {
+    galleryCostSqftSlider.addEventListener('input', () => {
+      const parsed = Number(galleryCostSqftSlider.value) || 2250;
+      galleryCostState.squareFeet = parsed;
+      if (galleryCostSqftInput) {
+        galleryCostSqftInput.value = String(parsed);
+      }
+      renderGalleryCostEstimator();
+    });
+  }
+
+  galleryCostPresetBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const preset = Number(btn.getAttribute('data-cost-sqft-preset'));
+      if (!Number.isFinite(preset) || preset <= 0) return;
+      galleryCostState.squareFeet = preset;
+      if (galleryCostSqftInput) galleryCostSqftInput.value = String(preset);
+      if (galleryCostSqftSlider) {
+        galleryCostSqftSlider.value = String(Math.min(20000, Math.max(500, preset)));
+      }
+      renderGalleryCostEstimator();
+    });
+  });
+
+  galleryCostGradeBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const gradeId = btn.getAttribute('data-material-grade');
+      if (!gradeId) return;
+      galleryCostState.materialGrade = gradeId;
+      syncGalleryCostGradeButtons();
+      renderGalleryCostEstimator();
+    });
+  });
+
+  if (galleryCostApplyQuoteBtn) {
+    galleryCostApplyQuoteBtn.addEventListener('click', () => {
+      const result = renderGalleryCostEstimator();
+      if (!result.valid) {
+        if (galleryCostSqftInput) galleryCostSqftInput.focus();
+        return;
+      }
+
+      if (serviceSelect) {
+        serviceSelect.value = 'Quantity Estimation & BOQ Preparation';
+      }
+      if (projectAreaNoteInput) {
+        projectAreaNoteInput.value = `${formatNumber(result.squareFeet, 0)} sq.ft.`;
+      }
+      if (projectNotesInput) {
+        projectNotesInput.value = `Gallery Cost Estimate Request: ${formatNumber(result.squareFeet, 0)} sq.ft. covered area under ${result.grade.label} (${formatPkrCurrency(result.ratePerSqft)}/sq.ft.) — Indicative Total: ${result.formattedTotal} (${result.formattedShort}). Please prepare an itemized BOQ & rate analysis.`;
+      }
+      updateInquirySummary();
+
+      const quoteSection = document.getElementById('quote-form');
+      if (quoteSection) {
+        quoteSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (clientNameInput) {
+        setTimeout(() => clientNameInput.focus(), 350);
+      }
+    });
+  }
+
   // 10. Client Feedback Carousel (Nationwide Project-Specific Testimonials)
   const feedbackCarouselViewport = document.getElementById('feedbackCarouselViewport');
   const feedbackCarouselTrack = document.getElementById('feedbackCarouselTrack');
@@ -2620,6 +2783,8 @@ function initApp() {
   // Initial Renders
   renderServices('all');
   renderProjectGallery('all');
+  syncGalleryCostGradeButtons();
+  renderGalleryCostEstimator();
   syncFeedbackAutoplayButton();
   renderFeedbackCarousel();
   startFeedbackAutoplayTimer();

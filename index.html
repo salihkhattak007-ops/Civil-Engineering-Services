@@ -746,6 +746,210 @@
 
         <!-- Responsive Photo Gallery Grid (Populated dynamically by js/app.js) -->
         <div id="projectGalleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <!-- Interactive Construction Cost Estimator (Integrated into Project Gallery) -->
+        <div
+          id="galleryCostEstimator"
+          class="mt-12 bg-slate-900/95 border border-slate-800 rounded-xl p-6 sm:p-8"
+          aria-labelledby="galleryCostEstimatorHeading"
+        >
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left: Square Footage & Material Grade Inputs -->
+            <div class="lg:col-span-7 space-y-6">
+              <div>
+                <div class="text-xs font-semibold text-amber-400">Gallery Cost Estimator</div>
+                <h3 id="galleryCostEstimatorHeading" class="font-display text-xl sm:text-2xl font-bold text-white tracking-tight mt-1 text-balance">
+                  Estimate Construction Cost by Area &amp; Material Grade
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                  Benchmark indicative turnkey construction budgets against completed projects above using covered square footage and specification tier.
+                </p>
+              </div>
+
+              <!-- Covered Area (sq.ft.) Input & Quick Gallery Scale Presets -->
+              <div class="space-y-3 pt-4 border-t border-slate-800">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label for="galleryCostSqftInput" class="text-xs sm:text-sm font-semibold text-white">
+                    1. Covered Area (sq.ft.)
+                  </label>
+                  <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Quick area presets matching gallery projects">
+                    <button
+                      type="button"
+                      data-cost-sqft-preset="2250"
+                      class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-700 hover:border-amber-500 text-[11px] font-mono text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums"
+                    >
+                      2,250 sq.ft.
+                    </button>
+                    <button
+                      type="button"
+                      data-cost-sqft-preset="2723"
+                      class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-700 hover:border-amber-500 text-[11px] font-mono text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums"
+                    >
+                      2,723 sq.ft.
+                    </button>
+                    <button
+                      type="button"
+                      data-cost-sqft-preset="4500"
+                      class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-700 hover:border-amber-500 text-[11px] font-mono text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums"
+                    >
+                      4,500 sq.ft.
+                    </button>
+                    <button
+                      type="button"
+                      data-cost-sqft-preset="14200"
+                      class="px-2.5 py-1 rounded-md bg-slate-950 border border-slate-700 hover:border-amber-500 text-[11px] font-mono text-slate-200 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums"
+                    >
+                      14,200 sq.ft.
+                    </button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+                  <div class="sm:col-span-4">
+                    <input
+                      id="galleryCostSqftInput"
+                      type="number"
+                      min="100"
+                      max="250000"
+                      step="50"
+                      value="2250"
+                      class="w-full px-3.5 py-2.5 rounded-lg bg-slate-950 border border-slate-700 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 outline-none font-mono tabular-nums text-base font-semibold text-white"
+                      aria-label="Covered construction area in square feet"
+                    />
+                  </div>
+                  <div class="sm:col-span-8">
+                    <input
+                      id="galleryCostSqftSlider"
+                      type="range"
+                      min="500"
+                      max="20000"
+                      step="50"
+                      value="2250"
+                      class="w-full accent-amber-500 cursor-pointer"
+                      aria-label="Adjust covered construction area slider"
+                    />
+                    <div class="flex justify-between text-[11px] font-mono text-slate-400 mt-1 tabular-nums">
+                      <span>500 sq.ft.</span>
+                      <span>10,000 sq.ft.</span>
+                      <span>20,000 sq.ft.</span>
+                    </div>
+                  </div>
+                </div>
+                <p id="galleryCostInputError" class="hidden text-xs text-red-400" role="alert"></p>
+              </div>
+
+              <!-- Material Grade Selection -->
+              <div class="space-y-3 pt-4 border-t border-slate-800">
+                <div class="text-xs sm:text-sm font-semibold text-white">2. Select Material Grade</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="group" aria-label="Select construction material grade">
+                  <button
+                    type="button"
+                    data-material-grade="standard"
+                    aria-pressed="false"
+                    class="gallery-grade-btn text-left p-3.5 rounded-lg border border-slate-800 hover:border-slate-600 bg-slate-950/80 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-400"
+                  >
+                    <div class="flex items-baseline justify-between gap-2">
+                      <span class="text-sm font-semibold text-white">Standard</span>
+                      <span class="font-mono text-[11px] text-slate-400 tabular-nums whitespace-nowrap">4,800/sq.ft.</span>
+                    </div>
+                    <div class="text-xs text-slate-400 mt-1 leading-snug">Practical grey frame &amp; finishes</div>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-material-grade="a_class"
+                    aria-pressed="true"
+                    class="gallery-grade-btn text-left p-3.5 rounded-lg border border-amber-500 bg-slate-800/90 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-400"
+                  >
+                    <div class="flex items-baseline justify-between gap-2">
+                      <span class="text-sm font-semibold text-white">A-Class</span>
+                      <span class="font-mono text-[11px] text-amber-400 tabular-nums whitespace-nowrap">6,200/sq.ft.</span>
+                    </div>
+                    <div class="text-xs text-slate-300 mt-1 leading-snug">Seismic RCC &amp; porcelain finish</div>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-material-grade="premium"
+                    aria-pressed="false"
+                    class="gallery-grade-btn text-left p-3.5 rounded-lg border border-slate-800 hover:border-slate-600 bg-slate-950/80 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-amber-400"
+                  >
+                    <div class="flex items-baseline justify-between gap-2">
+                      <span class="text-sm font-semibold text-white">Premium</span>
+                      <span class="font-mono text-[11px] text-slate-400 tabular-nums whitespace-nowrap">7,900/sq.ft.</span>
+                    </div>
+                    <div class="text-xs text-slate-400 mt-1 leading-snug">Stone facade &amp; turnkey fixtures</div>
+                  </button>
+                </div>
+                <p id="galleryCostGradeNote" class="text-xs text-slate-400 leading-relaxed">
+                  BCP-2021 ductile RCC frame, porcelain flooring, concealed MEP &amp; solid woodwork.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right: Calculated Budget Readout & BOQ Breakdown -->
+            <div class="lg:col-span-5 bg-slate-950/85 border border-slate-800 rounded-xl p-5 sm:p-6 space-y-5">
+              <div class="flex items-baseline justify-between gap-3 pb-4 border-b border-slate-800">
+                <div>
+                  <div class="text-xs text-slate-400">Estimated Construction Total</div>
+                  <div
+                    id="galleryCostTotalDisplay"
+                    class="font-mono text-2xl sm:text-3xl font-bold text-amber-400 tabular-nums mt-1"
+                  >
+                    PKR 13,950,000
+                  </div>
+                  <div
+                    id="galleryCostReadableDisplay"
+                    class="text-xs font-mono text-slate-300 tabular-nums mt-0.5"
+                  >
+                    1.40 Crore · 2,250 sq.ft.
+                  </div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-[11px] text-slate-400">Rate / sq.ft.</div>
+                  <div
+                    id="galleryCostRateDisplay"
+                    class="font-mono text-sm font-semibold text-white tabular-nums mt-0.5"
+                  >
+                    PKR 6,200
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <div class="text-xs font-semibold text-slate-300">Indicative Phase Breakdown</div>
+                <div class="flex items-center justify-between gap-3 py-1.5 border-b border-slate-800/80">
+                  <span class="text-slate-300">Grey Structure &amp; RCC Frame</span>
+                  <span id="galleryCostStructureVal" class="font-mono font-medium text-white tabular-nums">PKR 7,254,000</span>
+                </div>
+                <div class="flex items-center justify-between gap-3 py-1.5 border-b border-slate-800/80">
+                  <span class="text-slate-300">Architectural Finishes &amp; Joinery</span>
+                  <span id="galleryCostFinishVal" class="font-mono font-medium text-white tabular-nums">PKR 4,324,500</span>
+                </div>
+                <div class="flex items-center justify-between gap-3 py-1.5">
+                  <span class="text-slate-300">MEP, Plumbing &amp; Electrification</span>
+                  <span id="galleryCostMepVal" class="font-mono font-medium text-white tabular-nums">PKR 2,371,500</span>
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-slate-800 space-y-3">
+                <button
+                  type="button"
+                  id="galleryCostApplyQuoteBtn"
+                  class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                >
+                  <span>Request Itemized BOQ Quote</span>
+                  <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </button>
+                <p class="text-[11px] text-slate-400 leading-relaxed">
+                  Indicative market benchmark across Pakistan. Final BOQ &amp; rate analysis depend on approved structural drawings, soil depth, and city rates.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -2395,6 +2599,6 @@
     </div>
   </div>
 
-  <script type="module" src="./js/app.js?v=20261217"></script>
+  <script type="module" src="./js/app.js?v=20261218"></script>
 </body>
 </html>

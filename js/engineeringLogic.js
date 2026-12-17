@@ -1588,4 +1588,98 @@ export function getFeedbackCarouselState({
   };
 }
 
+export const GALLERY_MATERIAL_GRADES = [
+  {
+    id: 'standard',
+    label: 'Standard Grade',
+    shortLabel: 'Standard',
+    ratePerSqft: 4800,
+    summary: 'Grade 60 RCC steel, A-class brickwork, standard tile finishes & UPVC/aluminum windows.',
+    shares: { structure: 0.56, finishing: 0.28, mep: 0.16 },
+  },
+  {
+    id: 'a_class',
+    label: 'A-Class Grade',
+    shortLabel: 'A-Class',
+    ratePerSqft: 6200,
+    summary: 'BCP-2021 ductile RCC frame, porcelain flooring, concealed MEP & solid woodwork.',
+    shares: { structure: 0.52, finishing: 0.31, mep: 0.17 },
+  },
+  {
+    id: 'premium',
+    label: 'Premium Turnkey',
+    shortLabel: 'Premium',
+    ratePerSqft: 7900,
+    summary: '4,000 PSI structural concrete, stone facade cladding, thermal glazing & bespoke fixtures.',
+    shares: { structure: 0.48, finishing: 0.34, mep: 0.18 },
+  },
+];
+
+export function formatPkrCurrency(amount) {
+  const safe = Number.isFinite(amount) ? Math.max(0, Math.round(amount)) : 0;
+  return `PKR ${safe.toLocaleString('en-US')}`;
+}
+
+export function formatPkrShort(amount) {
+  const safe = Number.isFinite(amount) ? Math.max(0, amount) : 0;
+  if (safe >= 10000000) {
+    return `${(safe / 10000000).toFixed(2)} Crore`;
+  }
+  if (safe >= 100000) {
+    return `${(safe / 100000).toFixed(1)} Lakh`;
+  }
+  return formatPkrCurrency(safe);
+}
+
+export function calculateGalleryConstructionCost({
+  squareFeet = 2250,
+  materialGrade = 'a_class',
+} = {}) {
+  const grade =
+    GALLERY_MATERIAL_GRADES.find((item) => item.id === materialGrade) ||
+    GALLERY_MATERIAL_GRADES[1];
+
+  const numericSqft = Number(squareFeet);
+  if (!Number.isFinite(numericSqft) || numericSqft <= 0) {
+    return {
+      valid: false,
+      error: 'Enter a valid covered area greater than 0 sq.ft.',
+      squareFeet: 0,
+      grade,
+      ratePerSqft: grade.ratePerSqft,
+      totalCostPkr: 0,
+      formattedTotal: 'PKR 0',
+      formattedShort: 'PKR 0',
+      breakdown: {
+        structurePkr: 0,
+        finishingPkr: 0,
+        mepPkr: 0,
+      },
+    };
+  }
+
+  const clampedSqft = Math.min(250000, Math.max(100, Math.round(numericSqft)));
+  const totalCostPkr = clampedSqft * grade.ratePerSqft;
+  const structurePkr = Math.round(totalCostPkr * grade.shares.structure);
+  const finishingPkr = Math.round(totalCostPkr * grade.shares.finishing);
+  const mepPkr = Math.max(0, totalCostPkr - structurePkr - finishingPkr);
+
+  return {
+    valid: true,
+    error: '',
+    squareFeet: clampedSqft,
+    grade,
+    ratePerSqft: grade.ratePerSqft,
+    totalCostPkr,
+    formattedTotal: formatPkrCurrency(totalCostPkr),
+    formattedShort: formatPkrShort(totalCostPkr),
+    breakdown: {
+      structurePkr,
+      finishingPkr,
+      mepPkr,
+    },
+  };
+}
+
+
 
